@@ -114,5 +114,26 @@
     "two_wheeler_filter_speed": "15",
     "two_wheeler_filter_prob_with_signs": "0.7",
     "_two_wheelers": "Motorcycles and bicycles filter between crossing vehicles (observed short gaps, horn use); modelled as ignoring junction foes. Junction collisions are not checked."
+  },
+  "future": {
+    "_about": "Background growth applied uniformly to all counted movements and pedestrians. Base rate 3%/yr: midpoint of the 2.5-3.3%/yr forecasts for most Philippine national project roads in ADB's economic analysis of loan 41076; high case 5%/yr reflects rising USM freshman intake (3,605 in Aug 2025, 4,937 in Jul 2026).",
+    "base_year": 2026,
+    "rates": {
+      "base": 0.03,
+      "high": 0.05
+    },
+    "horizons": [
+      2031,
+      2036
+    ],
+    "cases": [
+      "wed_am",
+      "wed_pm"
+    ],
+    "scenarios": [
+      "S0",
+      "S2",
+      "S4"
+    ]
   }
 }

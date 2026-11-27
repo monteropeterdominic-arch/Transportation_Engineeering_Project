@@ -1,0 +1,137 @@
+case,station,movement,observed,simulated,GEH
+wed_am_2031_base,SI,USM side>Sunrise outer,329.23383710120004,212.3,7.1
+wed_am_2031_base,SI,Sunrise outer>USM side,328.0745630269,332,0.22
+wed_am_2031_base,SI,USM side>Sinamar II,296.7741630208,291.3,0.32
+wed_am_2031_base,SI,Sinamar II>USM side,114.7681333557,116.3,0.15
+wed_am_2031_base,SI,Sunrise outer>Sinamar II,32.4596740804,32.7,0.04
+wed_am_2031_base,SI,Sinamar II>Sunrise outer,20.866933337400003,19,0.42
+wed_am_2031_base,MG,USM Avenue>Main Gate,712.9535556945001,505,8.43
+wed_am_2031_base,MG,USM Avenue>Sunset,319.95964450680003,226,5.69
+wed_am_2031_base,MG,USM Avenue>Sunrise,188.96167411090002,142.7,3.6
+wed_am_2031_base,MG,Sunset>Sunrise,445.16124453120005,370,3.72
+wed_am_2031_base,MG,Sunset>Main Gate,301.411259318,180.3,7.8
+wed_am_2031_base,MG,Sunrise>Main Gate,223.7398963399,227.7,0.26
+wed_am_2031_base,MG,Sunrise>Sunset,197.076592631,199.3,0.16
+wed_am_2031_base,ME,Main Gate side>Mercado,323.4374667297,282,2.38
+wed_am_2031_base,ME,Main Gate side>Abellera side,405.745926005,345.3,3.12
+wed_am_2031_base,ME,Mercado>Main Gate side,364.01205933020003,360.7,0.18
+wed_am_2031_base,ME,Mercado>Abellera side,159.97982225340002,157.7,0.18
+wed_am_2031_base,ME,Abellera side>Mercado,221.4213481913,123.3,7.47
+wed_am_2031_base,ME,Abellera side>Main Gate side,403.4273778564,329.7,3.85
+wed_am_2031_base,ME,Exit Gate>Mercado,413.86084452510005,230.3,10.23
+wed_am_2031_base,ME,Exit Gate>Main Gate side,302.57053339230004,182,7.75
+wed_am_2031_base,ME,Exit Gate>Abellera side,103.17539261270001,59.3,4.86
+wed_am_2031_base,AB,Abellera>Miracle,53.326607417800005,57,0.49
+wed_am_2031_base,AB,Abellera>Aringay,284.0221482035,290.3,0.37
+wed_am_2031_base,AB,Abellera>Sunset,69.556444458,68.3,0.15
+wed_am_2031_base,AB,Aringay>Sunset,361.6935111816,185,10.69
+wed_am_2031_base,AB,Aringay>Abellera,471.8245482401,267.3,10.64
+wed_am_2031_base,AB,Aringay>Miracle,208.66933337400002,114.7,7.39
+wed_am_2031_base,AB,Sunset>Abellera,53.326607417800005,36.7,2.48
+wed_am_2031_base,AB,Sunset>Miracle,207.5100592997,205,0.17
+wed_am_2031_base,AB,Sunset>Aringay,309.5261778381,268.7,2.4
+wed_am_2031_base,AB,Miracle>Aringay,339.6673037699,347.7,0.43
+wed_am_2031_base,AB,Miracle>Sunset,201.7136889282,199.7,0.14
+wed_am_2031_base,AB,Miracle>Abellera,88.1048296468,84.3,0.41
+wed_am_2036_base,SI,USM side>Sunrise outer,381.6722517337307,199.3,10.7
+wed_am_2036_base,SI,Sunrise outer>USM side,380.3283353543866,381,0.03
+wed_am_2036_base,SI,USM side>Sinamar II,344.0425931120953,331,0.71
+wed_am_2036_base,SI,Sinamar II>USM side,133.0477215550681,132,0.09
+wed_am_2036_base,SI,Sunrise outer>Sinamar II,37.62965862163542,35.3,0.38
+wed_am_2036_base,SI,Sinamar II>Sunrise outer,24.1904948281942,24.7,0.1
+wed_am_2036_base,MG,USM Avenue>Main Gate,826.5085732966352,507.7,12.34
+wed_am_2036_base,MG,USM Avenue>Sunset,370.92092069897774,227,8.32
+wed_am_2036_base,MG,USM Avenue>Sunrise,219.05836983309192,141.3,5.79
+wed_am_2036_base,MG,Sunset>Sunrise,516.0638896681429,401,5.37
+wed_am_2036_base,MG,Sunset>Main Gate,349.4182586294718,121.7,14.84
+wed_am_2036_base,MG,Sunrise>Main Gate,259.3758612134156,258.3,0.06
+wed_am_2036_base,MG,Sunrise>Sunset,228.4657844885008,229.3,0.06
+wed_am_2036_base,ME,Main Gate side>Mercado,374.9526698370101,329.3,2.43
+wed_am_2036_base,ME,Main Gate side>Abellera side,470.37073277044277,371,4.84
+wed_am_2036_base,ME,Mercado>Main Gate side,421.98974311405436,408.7,0.65
+wed_am_2036_base,ME,Mercado>Abellera side,185.46046034948887,178.3,0.53
+wed_am_2036_base,ME,Abellera side>Mercado,256.6880284547274,104,11.37
+wed_am_2036_base,ME,Abellera side>Main Gate side,467.68290001175455,349.3,5.86
+wed_am_2036_base,ME,Exit Gate>Mercado,479.7781474258516,177.3,16.69
+wed_am_2036_base,ME,Exit Gate>Main Gate side,350.7621750088159,122.7,14.83
+wed_am_2036_base,ME,Exit Gate>Abellera side,119.60855776162688,38.3,9.15
+wed_am_2036_base,AB,Abellera>Miracle,61.820153449829625,47.7,1.91
+wed_am_2036_base,AB,Abellera>Aringay,329.25951293930996,241,5.23
+wed_am_2036_base,AB,Abellera>Sunset,80.63498276064733,63,2.08
+wed_am_2036_base,AB,Aringay>Sunset,419.30191035536615,157.3,15.43
+wed_am_2036_base,AB,Aringay>Abellera,546.9739663930577,203.3,17.74
+wed_am_2036_base,AB,Aringay>Miracle,241.904948281942,88.3,11.95
+wed_am_2036_base,AB,Sunset>Abellera,61.820153449829625,38,3.37
+wed_am_2036_base,AB,Sunset>Miracle,240.56103190259788,229.3,0.73
+wed_am_2036_base,AB,Sunset>Aringay,358.8256732848806,276.3,4.63
+wed_am_2036_base,AB,Miracle>Aringay,393.76749914782783,398.7,0.25
+wed_am_2036_base,AB,Miracle>Sunset,233.84145000587728,236.3,0.16
+wed_am_2036_base,AB,Miracle>Abellera,102.13764483015329,102.3,0.02
+wed_pm_2031_base,SI,USM side>Sunrise outer,564.5664741841,282.7,13.7
+wed_pm_2031_base,SI,Sunrise outer>USM side,249.2439259745,255,0.36
+wed_pm_2031_base,SI,USM side>Sinamar II,299.0927111694,293,0.35
+wed_pm_2031_base,SI,Sinamar II>USM side,74.1935407552,75.3,0.13
+wed_pm_2031_base,SI,Sunrise outer>Sinamar II,52.167333343500005,49,0.45
+wed_pm_2031_base,SI,Sinamar II>Sunrise outer,31.300400006100002,30.7,0.11
+wed_pm_2031_base,MG,USM Avenue>Main Gate,279.3850519063,138.3,9.76
+wed_pm_2031_base,MG,USM Avenue>Sunset,934.3749038858001,457.3,18.08
+wed_pm_2031_base,MG,USM Avenue>Sunrise,528.6289778808,257,13.71
+wed_pm_2031_base,MG,Sunset>Sunrise,680.4938816141,582.3,3.91
+wed_pm_2031_base,MG,Sunset>Main Gate,100.8568444641,58,4.81
+wed_pm_2031_base,MG,Sunrise>Main Gate,158.8205481791,162.3,0.28
+wed_pm_2031_base,MG,Sunrise>Sunset,384.8789926676,387.3,0.12
+wed_pm_2031_base,ME,Main Gate side>Mercado,237.65118523150002,115.7,9.18
+wed_pm_2031_base,ME,Main Gate side>Abellera side,467.18745194290005,304.7,8.27
+wed_pm_2031_base,ME,Mercado>Main Gate side,184.32457781370002,183.3,0.07
+wed_pm_2031_base,ME,Mercado>Abellera side,415.0201185994,402.3,0.63
+wed_pm_2031_base,ME,Abellera side>Mercado,205.1915111511,128.7,5.92
+wed_pm_2031_base,ME,Abellera side>Main Gate side,381.4011704447,343,2.02
+wed_pm_2031_base,ME,Exit Gate>Mercado,482.2580149088,264.3,11.28
+wed_pm_2031_base,ME,Exit Gate>Main Gate side,208.66933337400002,115.3,7.33
+wed_pm_2031_base,ME,Exit Gate>Abellera side,278.225777832,150,8.76
+wed_pm_2031_base,AB,Abellera>Miracle,68.3971703837,52.7,2.02
+wed_pm_2031_base,AB,Abellera>Aringay,396.4717334106,287,5.92
+wed_pm_2031_base,AB,Abellera>Sunset,67.2378963094,43.3,3.21
+wed_pm_2031_base,AB,Aringay>Sunset,236.4919111572,146.7,6.49
+wed_pm_2031_base,AB,Aringay>Abellera,179.68748151650001,108,5.98
+wed_pm_2031_base,AB,Aringay>Miracle,228.37699263710002,139.7,6.54
+wed_pm_2031_base,AB,Sunset>Abellera,139.112888916,69.7,6.8
+wed_pm_2031_base,AB,Sunset>Miracle,621.3709038248,550.3,2.93
+wed_pm_2031_base,AB,Sunset>Aringay,572.6813927042,385,8.58
+wed_pm_2031_base,AB,Miracle>Aringay,169.25401484780002,171,0.13
+wed_pm_2031_base,AB,Miracle>Sunset,201.7136889282,200.7,0.07
+wed_pm_2031_base,AB,Miracle>Abellera,77.6713629781,75.3,0.27
+wed_pm_2036_base,SI,USM side>Sunrise outer,654.4872767405875,254.7,18.75
+wed_pm_2036_base,SI,Sunrise outer>USM side,288.94202155898626,281,0.47
+wed_pm_2036_base,SI,USM side>Sinamar II,346.7304258707835,349.3,0.14
+wed_pm_2036_base,SI,Sinamar II>USM side,86.01064827802382,85.7,0.04
+wed_pm_2036_base,SI,Sunrise outer>Sinamar II,60.4762370704855,61,0.07
+wed_pm_2036_base,SI,Sinamar II>Sunrise outer,36.2857422422913,39.3,0.5
+wed_pm_2036_base,MG,USM Avenue>Main Gate,323.88384742193347,133.3,12.6
+wed_pm_2036_base,MG,USM Avenue>Sunset,1083.1966017513626,399.3,25.12
+wed_pm_2036_base,MG,USM Avenue>Sunrise,612.8258689809197,230.7,18.61
+wed_pm_2036_base,MG,Sunset>Sunrise,788.8789146749997,648,5.26
+wed_pm_2036_base,MG,Sunset>Main Gate,116.92072500293864,53,6.93
+wed_pm_2036_base,MG,Sunrise>Main Gate,184.11654397014473,184,0.01
+wed_pm_2036_base,MG,Sunrise>Sunset,446.1802379422486,432,0.68
+wed_pm_2036_base,ME,Main Gate side>Mercado,275.50285776554506,105,12.36
+wed_pm_2036_base,ME,Main Gate side>Abellera side,541.5983008756813,296.7,11.96
+wed_pm_2036_base,ME,Mercado>Main Gate side,213.68270431571543,179.3,2.45
+wed_pm_2036_base,ME,Mercado>Abellera side,481.12206380519575,394.3,4.15
+wed_pm_2036_base,ME,Abellera side>Mercado,237.87319914390963,120.7,8.75
+wed_pm_2036_base,ME,Abellera side>Main Gate side,442.1484888042162,391.3,2.49
+wed_pm_2036_base,ME,Exit Gate>Mercado,559.0692138071548,237.7,16.1
+wed_pm_2036_base,ME,Exit Gate>Main Gate side,241.904948281942,113,9.68
+wed_pm_2036_base,ME,Exit Gate>Abellera side,322.53993104258933,145.3,11.59
+wed_pm_2036_base,AB,Abellera>Miracle,79.29106638130321,43.3,4.59
+wed_pm_2036_base,AB,Abellera>Aringay,459.6194017356898,251,11.07
+wed_pm_2036_base,AB,Abellera>Sunset,77.94715000195909,45.3,4.15
+wed_pm_2036_base,AB,Aringay>Sunset,274.1589413862009,139,9.4
+wed_pm_2036_base,AB,Aringay>Abellera,208.30703879833894,110.7,7.73
+wed_pm_2036_base,AB,Aringay>Miracle,264.7515267307921,135,9.18
+wed_pm_2036_base,AB,Sunset>Abellera,161.26996552129467,63,9.28
+wed_pm_2036_base,AB,Sunset>Miracle,720.3391793284495,578.7,5.56
+wed_pm_2036_base,AB,Sunset>Aringay,663.8946913959963,395.7,11.65
+wed_pm_2036_base,AB,Miracle>Aringay,196.21179138424185,195.3,0.06
+wed_pm_2036_base,AB,Miracle>Sunset,233.84145000587728,230,0.25
+wed_pm_2036_base,AB,Miracle>Abellera,90.04239741605619,86.3,0.39

@@ -51,6 +51,22 @@ def load_json(name):
 FIELD = load_json("field_data.json")
 CFG = load_json("config.json")
 
+def _add_future_cases():
+    fu = CFG.get("future")
+    if not fu:
+        return
+    for base in fu["cases"]:
+        for yr in fu["horizons"]:
+            for tag, g in fu["rates"].items():
+                f = (1 + g) ** (yr - fu["base_year"])
+                src = FIELD["cases"][base]
+                FIELD["cases"][f"{base}_{yr}_{tag}"] = {
+                    "label": f"{src['label']} — {yr}, {tag} growth ({g*100:.0f}%/yr, x{f:.2f})",
+                    "groups": src["groups"], "growth_factor": f, "base_case": base,
+                    "counts": {st: {m: v * f for m, v in mv.items()} for st, mv in src["counts"].items()}}
+
+_add_future_cases()
+
 # ----------------------------------------------------------------------------- network layout
 # Corridor runs west -> east: Sunrise outer | SI | D1 | MG | D2 | ME | D3 | AB | Miracle.
 # Turn directions in the count sheets are consistent with this layout (right-hand traffic).
@@ -322,7 +338,7 @@ def write_demand(case, seed, sampled, scn_id, out, net_file):
                     ea, eb = net.getEdge(a), net.getEdge(b)
                     pa = 3.0 if ea.getFromNode().getID() == st else ea.getLength() - 3.0
                     pb = 3.0 if eb.getFromNode().getID() == st else eb.getLength() - 3.0
-                    num = max(1, round(v * T / 3600 / len(ods) / CFG["friction"]["pedestrian_group_size"]))
+                    num = max(1, round(v * FIELD["cases"][case].get("growth_factor", 1.0) * T / 3600 / len(ods) / CFG["friction"]["pedestrian_group_size"]))
                     fh.write(f'  <personFlow id="p{pid}" begin="0" end="{T}" number="{num}" departPos="{pa:.1f}">'
                              f'<walk from="{a}" to="{b}" arrivalPos="{pb:.1f}"/></personFlow>\n')
                     pid += 1
@@ -564,11 +580,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--gui", nargs=2, metavar=("SCENARIO", "CASE"))
-    ap.add_argument("--cases", nargs="*", default=list(FIELD["cases"]))
+    ap.add_argument("--cases", nargs="*", default=[c for c in FIELD["cases"] if "growth_factor" not in FIELD["cases"][c]])
+    ap.add_argument("--future", action="store_true", help="run the future-year cases in config.json[future]")
+    ap.add_argument("--out", default="results")
     ap.add_argument("--scenarios", nargs="*", default=list(CFG["scenarios"]))
     ap.add_argument("--seeds", nargs="*", type=int, default=CFG["simulation"]["seeds"])
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     a = ap.parse_args()
+    global RESULTS
+    if a.future:
+        fu = CFG["future"]
+        if a.cases == [c for c in FIELD["cases"] if "growth_factor" not in FIELD["cases"][c]]:
+            a.cases = [f"{b}_{y}_base" for b in fu["cases"] for y in fu["horizons"]]
+        if a.scenarios == list(CFG["scenarios"]):
+            a.scenarios = fu["scenarios"]
+        RESULTS = os.path.join(HERE, "results", "future")
+    if a.out != "results":
+        RESULTS = os.path.join(HERE, a.out)
 
     for s in a.scenarios:
         build_net(s, os.path.join(BUILD, s))
@@ -594,11 +622,12 @@ def main():
             all_res[(s, c)].append(r)
             print(f"{s} {c} seed {sd}: time loss {r['time_loss']:.1f} s/veh, teleports {r['teleports']}", flush=True)
     summarise(all_res, a.cases, a.scenarios)
-    try:
-        import make_figures
-        make_figures.main()
-    except ImportError:
-        pass
+    if not a.future:
+        try:
+            import make_figures
+            make_figures.main()
+        except ImportError:
+            pass
 
 if __name__ == "__main__":
     main()

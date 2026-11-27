@@ -1,0 +1,5 @@
+hour,entering_main_gate,leaving_exit_gate,total,pct_entering,net_accumulation,in_from_USM Avenue,in_from_Sunset,in_from_Sunrise,out_to_Mercado,out_to_Main Gate side,out_to_Abellera side,in_share_USM Avenue,in_share_Sunset,in_share_Sunrise,out_share_Mercado,out_share_Main Gate side,out_share_Abellera side
+Wed AM,1068,707,1775,60,361,615,260,193,357,261,89,58,24,18,50,37,13
+Thu AM,1200,558,1758,68,642,549,400,251,189,222,147,46,33,21,34,40,26
+Wed PM,465,836,1301,36,-371,241,87,137,416,180,240,52,19,29,50,22,29
+Thu PM,382,703,1085,35,-321,226,79,77,298,255,150,59,21,20,42,36,21

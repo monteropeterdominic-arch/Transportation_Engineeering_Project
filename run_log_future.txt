@@ -1,0 +1,48 @@
+Success.
+Success.
+Success.
+101 candidate routes
+S0 wed_am_2031_base seed 11: time loss 763.8 s/veh, teleports 2
+S0 wed_am_2031_base seed 22: time loss 778.2 s/veh, teleports 5
+S0 wed_am_2031_base seed 33: time loss 732.0 s/veh, teleports 2
+S2 wed_am_2031_base seed 11: time loss 702.7 s/veh, teleports 2
+S2 wed_am_2031_base seed 22: time loss 669.8 s/veh, teleports 0
+S2 wed_am_2031_base seed 33: time loss 663.6 s/veh, teleports 3
+S4 wed_am_2031_base seed 11: time loss 586.5 s/veh, teleports 3
+S4 wed_am_2031_base seed 22: time loss 606.3 s/veh, teleports 5
+S4 wed_am_2031_base seed 33: time loss 570.9 s/veh, teleports 5
+S0 wed_am_2036_base seed 11: time loss 1291.1 s/veh, teleports 8
+S0 wed_am_2036_base seed 22: time loss 1244.3 s/veh, teleports 6
+S0 wed_am_2036_base seed 33: time loss 1212.0 s/veh, teleports 5
+S2 wed_am_2036_base seed 11: time loss 1181.0 s/veh, teleports 4
+S2 wed_am_2036_base seed 22: time loss 1189.0 s/veh, teleports 1
+S2 wed_am_2036_base seed 33: time loss 1162.9 s/veh, teleports 4
+S4 wed_am_2036_base seed 11: time loss 915.9 s/veh, teleports 11
+S4 wed_am_2036_base seed 22: time loss 922.3 s/veh, teleports 15
+S4 wed_am_2036_base seed 33: time loss 924.9 s/veh, teleports 9
+S0 wed_pm_2031_base seed 11: time loss 1091.9 s/veh, teleports 1
+S0 wed_pm_2031_base seed 22: time loss 1086.1 s/veh, teleports 4
+S0 wed_pm_2031_base seed 33: time loss 1123.7 s/veh, teleports 3
+S2 wed_pm_2031_base seed 11: time loss 979.0 s/veh, teleports 2
+S2 wed_pm_2031_base seed 22: time loss 1075.4 s/veh, teleports 2
+S2 wed_pm_2031_base seed 33: time loss 1078.9 s/veh, teleports 3
+S4 wed_pm_2031_base seed 11: time loss 987.4 s/veh, teleports 10
+S4 wed_pm_2031_base seed 22: time loss 1053.4 s/veh, teleports 16
+S4 wed_pm_2031_base seed 33: time loss 960.5 s/veh, teleports 11
+S0 wed_pm_2036_base seed 11: time loss 1464.6 s/veh, teleports 4
+S0 wed_pm_2036_base seed 22: time loss 1534.2 s/veh, teleports 6
+S0 wed_pm_2036_base seed 33: time loss 1476.3 s/veh, teleports 1
+S2 wed_pm_2036_base seed 11: time loss 1392.7 s/veh, teleports 2
+S2 wed_pm_2036_base seed 22: time loss 1498.7 s/veh, teleports 5
+S2 wed_pm_2036_base seed 33: time loss 1479.1 s/veh, teleports 3
+S4 wed_pm_2036_base seed 11: time loss 1357.3 s/veh, teleports 14
+S4 wed_pm_2036_base seed 22: time loss 1375.6 s/veh, teleports 16
+S4 wed_pm_2036_base seed 33: time loss 1346.0 s/veh, teleports 11
+Success.
+101 candidate routes
+S0 wed_am_2036_high seed 11: time loss 1570.9 s/veh, teleports 4
+S0 wed_am_2036_high seed 22: time loss 1677.2 s/veh, teleports 7
+S0 wed_am_2036_high seed 33: time loss 1618.4 s/veh, teleports 9
+S0 wed_pm_2036_high seed 11: time loss 1797.0 s/veh, teleports 3
+S0 wed_pm_2036_high seed 22: time loss 1715.7 s/veh, teleports 2
+S0 wed_pm_2036_high seed 33: time loss 1730.4 s/veh, teleports 6

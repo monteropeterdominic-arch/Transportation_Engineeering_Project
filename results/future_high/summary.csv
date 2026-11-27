@@ -1,0 +1,3 @@
+case,scenario,name,seeds,vehicles,time_loss_s,time_loss_sd,travel_time_s,co2_g_per_veh,ped_time_loss_s,teleports,scheduled,not_inserted,delay_SI_s,maxq_SI_m,delay_MG_s,maxq_MG_m,delay_ME_s,maxq_ME_m,delay_AB_s,maxq_AB_m
+wed_am_2036_high,S0,Existing conditions,3,5622,1622.2,53.3,1692.8,288.4,30.9,6.7,7489,1867,3.3,18,131.2,143,255.1,142,298.7,142
+wed_pm_2036_high,S0,Existing conditions,3,5452,1747.7,43.3,1819.5,294.5,42.9,3.7,8189,2737,3.4,18,132.4,143,225.2,142,254.8,142
