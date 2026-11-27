@@ -157,9 +157,10 @@ def result_figures():
         er = [R["summary"][c][s]["time_loss"][1] for s in scen]
         ax.bar([i + (k - (len(cases) - 1) / 2) * w for i in range(len(scen))], ys, yerr=er, width=w * 0.92,
                color=SERIES[k], label=R["cases"][c], capsize=2, error_kw={"lw": 0.7, "ecolor": TEXT2}, zorder=2)
-    ax.set_xticks(range(len(scen))); ax.set_xticklabels([f"{s}\n{R['scenarios'][s]}" for s in scen], fontsize=7)
+    short = {"S0": "S0 Existing", "S1": "S1 Signs", "S2": "S2 Curbside", "S3": "S3 Aide at MG", "S4": "S4 Combined"}
+    ax.set_xticks(range(len(scen))); ax.set_xticklabels([short.get(s, s) for s in scen], fontsize=8)
     ax.set_ylabel("Mean time loss (s/veh)"); ax.grid(axis="x", visible=False)
-    ax.legend(frameon=False, fontsize=7.5, ncol=3, loc="upper right")
+    ax.legend(frameon=False, fontsize=7.5, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.12))
     save(fig, "fig_time_loss.png", RES)
 
 def main():

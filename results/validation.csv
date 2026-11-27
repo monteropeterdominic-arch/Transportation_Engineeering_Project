@@ -1,0 +1,103 @@
+case,station,movement,observed,simulated,GEH
+wed_am,SI,USM side>Sunrise outer,284,255,1.77
+wed_am,SI,Sunrise outer>USM side,283,278,0.3
+wed_am,SI,USM side>Sinamar II,256,260,0.25
+wed_am,SI,Sinamar II>USM side,99,96.7,0.24
+wed_am,SI,Sunrise outer>Sinamar II,28,28.3,0.06
+wed_am,SI,Sinamar II>Sunrise outer,18,17.7,0.08
+wed_am,MG,USM Avenue>Main Gate,615,549,2.74
+wed_am,MG,USM Avenue>Sunset,276,254.7,1.31
+wed_am,MG,USM Avenue>Sunrise,163,152,0.88
+wed_am,MG,Sunset>Sunrise,384,367.3,0.86
+wed_am,MG,Sunset>Main Gate,260,177,5.62
+wed_am,MG,Sunrise>Main Gate,193,189.3,0.27
+wed_am,MG,Sunrise>Sunset,170,165.7,0.33
+wed_am,ME,Main Gate side>Mercado,279,272.7,0.38
+wed_am,ME,Main Gate side>Abellera side,350,331.7,0.99
+wed_am,ME,Mercado>Main Gate side,314,312,0.11
+wed_am,ME,Mercado>Abellera side,138,139.3,0.11
+wed_am,ME,Abellera side>Mercado,191,159.3,2.39
+wed_am,ME,Abellera side>Main Gate side,348,327.3,1.12
+wed_am,ME,Exit Gate>Mercado,357,253.3,5.93
+wed_am,ME,Exit Gate>Main Gate side,261,172.3,6.02
+wed_am,ME,Exit Gate>Abellera side,89,57.7,3.66
+wed_am,AB,Abellera>Miracle,46,46.3,0.05
+wed_am,AB,Abellera>Aringay,245,245,0.0
+wed_am,AB,Abellera>Sunset,60,59.7,0.04
+wed_am,AB,Aringay>Sunset,312,256.3,3.3
+wed_am,AB,Aringay>Abellera,407,327.7,4.14
+wed_am,AB,Aringay>Miracle,180,146.7,2.61
+wed_am,AB,Sunset>Abellera,46,44.3,0.25
+wed_am,AB,Sunset>Miracle,179,178.7,0.02
+wed_am,AB,Sunset>Aringay,267,251.7,0.95
+wed_am,AB,Miracle>Aringay,293,298.3,0.31
+wed_am,AB,Miracle>Sunset,174,174.3,0.03
+wed_am,AB,Miracle>Abellera,76,70,0.7
+wed_pm,SI,USM side>Sunrise outer,487,300,9.43
+wed_pm,SI,Sunrise outer>USM side,215,210.3,0.32
+wed_pm,SI,USM side>Sinamar II,258,264,0.37
+wed_pm,SI,Sinamar II>USM side,64,64.7,0.08
+wed_pm,SI,Sunrise outer>Sinamar II,45,42.3,0.4
+wed_pm,SI,Sinamar II>Sunrise outer,27,26.7,0.06
+wed_pm,MG,USM Avenue>Main Gate,241,147,6.75
+wed_pm,MG,USM Avenue>Sunset,806,480.7,12.83
+wed_pm,MG,USM Avenue>Sunrise,456,271.7,9.66
+wed_pm,MG,Sunset>Sunrise,587,560.3,1.11
+wed_pm,MG,Sunset>Main Gate,87,67.7,2.2
+wed_pm,MG,Sunrise>Main Gate,137,133.7,0.29
+wed_pm,MG,Sunrise>Sunset,332,322.3,0.53
+wed_pm,ME,Main Gate side>Mercado,205,126.7,6.08
+wed_pm,ME,Main Gate side>Abellera side,403,287,6.25
+wed_pm,ME,Mercado>Main Gate side,159,154,0.4
+wed_pm,ME,Mercado>Abellera side,358,356.7,0.07
+wed_pm,ME,Abellera side>Mercado,177,156.3,1.6
+wed_pm,ME,Abellera side>Main Gate side,329,319.7,0.52
+wed_pm,ME,Exit Gate>Mercado,416,306.7,5.75
+wed_pm,ME,Exit Gate>Main Gate side,180,138,3.33
+wed_pm,ME,Exit Gate>Abellera side,240,184.3,3.82
+wed_pm,AB,Abellera>Miracle,59,52.7,0.85
+wed_pm,AB,Abellera>Aringay,342,304.3,2.1
+wed_pm,AB,Abellera>Sunset,58,50.7,0.99
+wed_pm,AB,Aringay>Sunset,204,177,1.96
+wed_pm,AB,Aringay>Abellera,155,146,0.73
+wed_pm,AB,Aringay>Miracle,197,177.7,1.41
+wed_pm,AB,Sunset>Abellera,120,76,4.44
+wed_pm,AB,Sunset>Miracle,536,499.3,1.61
+wed_pm,AB,Sunset>Aringay,494,393.7,4.76
+wed_pm,AB,Miracle>Aringay,146,142.7,0.28
+wed_pm,AB,Miracle>Sunset,174,174.7,0.05
+wed_pm,AB,Miracle>Abellera,67,68.3,0.16
+thu_pm,SI,USM side>Sunrise outer,378,298,4.35
+thu_pm,SI,Sunrise outer>USM side,192,189.7,0.17
+thu_pm,SI,USM side>Sinamar II,265,266.3,0.08
+thu_pm,SI,Sinamar II>USM side,67,69.3,0.28
+thu_pm,SI,Sunrise outer>Sinamar II,38,36.3,0.27
+thu_pm,SI,Sinamar II>Sunrise outer,31,31,0.0
+thu_pm,MG,USM Avenue>Main Gate,226,173.3,3.73
+thu_pm,MG,USM Avenue>Sunset,671,524,6.01
+thu_pm,MG,USM Avenue>Sunrise,368,291,4.24
+thu_pm,MG,Sunset>Sunrise,576,533.7,1.8
+thu_pm,MG,Sunset>Main Gate,79,59,2.41
+thu_pm,MG,Sunrise>Main Gate,77,76,0.11
+thu_pm,MG,Sunrise>Sunset,203,203.3,0.02
+thu_pm,ME,Main Gate side>Mercado,521,422,4.56
+thu_pm,ME,Main Gate side>Abellera side,332,292.7,2.23
+thu_pm,ME,Mercado>Main Gate side,206,211,0.35
+thu_pm,ME,Mercado>Abellera side,146,150.3,0.36
+thu_pm,ME,Abellera side>Mercado,134,110.3,2.14
+thu_pm,ME,Abellera side>Main Gate side,276,278,0.12
+thu_pm,ME,Exit Gate>Mercado,298,224.7,4.54
+thu_pm,ME,Exit Gate>Main Gate side,255,188,4.5
+thu_pm,ME,Exit Gate>Abellera side,150,116.7,2.89
+thu_pm,AB,Abellera>Miracle,104,81,2.39
+thu_pm,AB,Abellera>Aringay,249,192.7,3.79
+thu_pm,AB,Abellera>Sunset,331,258,4.25
+thu_pm,AB,Aringay>Sunset,438,283.7,8.12
+thu_pm,AB,Aringay>Abellera,176,119.7,4.63
+thu_pm,AB,Aringay>Miracle,124,89,3.39
+thu_pm,AB,Sunset>Abellera,200,159.3,3.03
+thu_pm,AB,Sunset>Miracle,175,179.7,0.35
+thu_pm,AB,Sunset>Aringay,326,292,1.93
+thu_pm,AB,Miracle>Aringay,133,133,0.0
+thu_pm,AB,Miracle>Sunset,491,485.3,0.26
+thu_pm,AB,Miracle>Abellera,92,93.7,0.17

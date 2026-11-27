@@ -1,0 +1,1854 @@
+{
+ "cases": {
+  "wed_am": "Wed 11 Nov, 6:30-7:30 AM",
+  "wed_pm": "Wed 11 Nov, 4:30-5:30 PM",
+  "thu_pm": "Thu 12 Nov, 4:30-5:30 PM"
+ },
+ "scenarios": {
+  "S0": "Existing conditions",
+  "S1": "Priority signs and markings",
+  "S2": "Curbside management and pavement repair",
+  "S3": "Peak-hour traffic aide and crosswalk at MG",
+  "S4": "Combined (S1 + S2 + S3)"
+ },
+ "summary": {
+  "wed_am": {
+   "S0": {
+    "veh": [
+     4607.333333333333,
+     64.70188044665575
+    ],
+    "time_loss": [
+     351.6924672818955,
+     33.15387460649012
+    ],
+    "travel_time": [
+     423.8893656275717,
+     33.704166928930974
+    ],
+    "co2_g": [
+     179.56360510425696,
+     7.214872610960826
+    ],
+    "ped_time_loss": [
+     25.974814814814813,
+     2.9270397556666126
+    ],
+    "teleports": [
+     3,
+     1.0
+    ],
+    "unfinished": [
+     0,
+     0.0
+    ],
+    "scheduled": [
+     4607.333333333333,
+     64.70188044665575
+    ],
+    "not_inserted": [
+     0,
+     0.0
+    ],
+    "delay": {
+     "SI": [
+      2.643092149240079,
+      0.35261345897712126
+     ],
+     "MG": [
+      111.70702130820304,
+      12.792520779161901
+     ],
+     "ME": [
+      137.42469654447888,
+      9.142997843584814
+     ],
+     "AB": [
+      105.32816983480082,
+      1.6299157653838923
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      75.58333333333334,
+      101.1327713124353
+     ],
+     "MG": [
+      142.9,
+      0.0
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   },
+   "S1": {
+    "veh": [
+     4607.333333333333,
+     64.70188044665575
+    ],
+    "time_loss": [
+     409.80004297543206,
+     55.88918594476341
+    ],
+    "travel_time": [
+     482.0045657364942,
+     55.78711194822855
+    ],
+    "co2_g": [
+     177.9126338574444,
+     24.135728179195524
+    ],
+    "ped_time_loss": [
+     29.319465020576132,
+     0.45456345047869917
+    ],
+    "teleports": [
+     9,
+     1.7320508075688772
+    ],
+    "unfinished": [
+     0,
+     0.0
+    ],
+    "scheduled": [
+     4607.333333333333,
+     64.70188044665575
+    ],
+    "not_inserted": [
+     0,
+     0.0
+    ],
+    "delay": {
+     "SI": [
+      2.3863605850426954,
+      0.271828106222568
+     ],
+     "MG": [
+      55.20920952716617,
+      22.03414075778708
+     ],
+     "ME": [
+      146.40969301921126,
+      23.61992659143159
+     ],
+     "AB": [
+      120.75704166541415,
+      10.991004171540212
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      77.08,
+      99.86806296309146
+     ],
+     "MG": [
+      142.88666666666666,
+      0.005773502691891007
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   },
+   "S2": {
+    "veh": [
+     4607.333333333333,
+     64.70188044665575
+    ],
+    "time_loss": [
+     336.8197784501271,
+     25.84367729843915
+    ],
+    "travel_time": [
+     408.7911097657107,
+     25.56270059850004
+    ],
+    "co2_g": [
+     172.087060009207,
+     8.050206726114752
+    ],
+    "ped_time_loss": [
+     31.912746913580246,
+     1.6174766810405043
+    ],
+    "teleports": [
+     0,
+     0.0
+    ],
+    "unfinished": [
+     0,
+     0.0
+    ],
+    "scheduled": [
+     4607.333333333333,
+     64.70188044665575
+    ],
+    "not_inserted": [
+     0,
+     0.0
+    ],
+    "delay": {
+     "SI": [
+      1.7266439942482235,
+      0.3712979351667229
+     ],
+     "MG": [
+      110.65814903709443,
+      13.274415503223338
+     ],
+     "ME": [
+      110.46903517990397,
+      24.556497683971465
+     ],
+     "AB": [
+      106.03502427927924,
+      12.94253367840887
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      16.616666666666667,
+      1.8417473587149058
+     ],
+     "MG": [
+      142.4,
+      0.0
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   },
+   "S3": {
+    "veh": [
+     4607.333333333333,
+     64.70188044665575
+    ],
+    "time_loss": [
+     282.2452899805412,
+     60.6319063982009
+    ],
+    "travel_time": [
+     354.4384912733807,
+     61.187419098229434
+    ],
+    "co2_g": [
+     160.14964056544628,
+     10.989168414049692
+    ],
+    "ped_time_loss": [
+     15.629135802469134,
+     0.768893416541336
+    ],
+    "teleports": [
+     2.6666666666666665,
+     0.5773502691896257
+    ],
+    "unfinished": [
+     0,
+     0.0
+    ],
+    "scheduled": [
+     4607.333333333333,
+     64.70188044665575
+    ],
+    "not_inserted": [
+     0,
+     0.0
+    ],
+    "delay": {
+     "SI": [
+      2.8314308944556696,
+      0.18843663978074385
+     ],
+     "MG": [
+      67.53022346313584,
+      17.23856674455338
+     ],
+     "ME": [
+      137.82373326467984,
+      18.490306278902818
+     ],
+     "AB": [
+      88.5483346327881,
+      16.44301920811773
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      16.783333333333335,
+      1.5617404820690708
+     ],
+     "MG": [
+      142.89666666666668,
+      0.005773502691907416
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   },
+   "S4": {
+    "veh": [
+     4607.333333333333,
+     64.70188044665575
+    ],
+    "time_loss": [
+     292.76889713922486,
+     30.664770438306824
+    ],
+    "travel_time": [
+     364.7308533301005,
+     30.759859727805626
+    ],
+    "co2_g": [
+     162.696756663257,
+     5.3688111262959834
+    ],
+    "ped_time_loss": [
+     15.617993827160493,
+     0.48679019684046526
+    ],
+    "teleports": [
+     2,
+     0.0
+    ],
+    "unfinished": [
+     0,
+     0.0
+    ],
+    "scheduled": [
+     4607.333333333333,
+     64.70188044665575
+    ],
+    "not_inserted": [
+     0,
+     0.0
+    ],
+    "delay": {
+     "SI": [
+      2.0390609652204366,
+      0.19786536586352127
+     ],
+     "MG": [
+      48.34155823851268,
+      3.3336615649241144
+     ],
+     "ME": [
+      123.01494371773279,
+      3.4730250357903842
+     ],
+     "AB": [
+      120.8358472868895,
+      15.016977404528088
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      17.46666666666667,
+      1.0186919717624818
+     ],
+     "MG": [
+      142.38666666666666,
+      0.015275252316517978
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   }
+  },
+  "wed_pm": {
+   "S0": {
+    "veh": [
+     4992.666666666667,
+     42.85246006162696
+    ],
+    "time_loss": [
+     722.5978170482385,
+     23.709979958122446
+    ],
+    "travel_time": [
+     796.9748354043784,
+     23.380398075950588
+    ],
+    "co2_g": [
+     198.07278382392417,
+     16.757211622888402
+    ],
+    "ped_time_loss": [
+     33.67594650205761,
+     0.8670127131402039
+    ],
+    "teleports": [
+     1.3333333333333333,
+     0.5773502691896257
+    ],
+    "unfinished": [
+     0,
+     0.0
+    ],
+    "scheduled": [
+     4992.666666666667,
+     42.85246006162696
+    ],
+    "not_inserted": [
+     0,
+     0.0
+    ],
+    "delay": {
+     "SI": [
+      2.4276778139126503,
+      0.18100483295948697
+     ],
+     "MG": [
+      116.48156106865929,
+      8.5660956525033
+     ],
+     "ME": [
+      131.02862337366577,
+      5.967443577441444
+     ],
+     "AB": [
+      150.69874794329095,
+      31.176281636010774
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      16.686666666666667,
+      0.2759226944876652
+     ],
+     "MG": [
+      142.9,
+      0.0
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   },
+   "S1": {
+    "veh": [
+     4654,
+     43.71498598878879
+    ],
+    "time_loss": [
+     945.1404447139977,
+     88.66461208391388
+    ],
+    "travel_time": [
+     1019.0484467129751,
+     88.77733445597319
+    ],
+    "co2_g": [
+     385.5583618137097,
+     29.044736662336987
+    ],
+    "ped_time_loss": [
+     40.406913580246915,
+     0.7316505332860751
+    ],
+    "teleports": [
+     22.333333333333332,
+     3.511884584284246
+    ],
+    "unfinished": [
+     91,
+     12.165525060596439
+    ],
+    "scheduled": [
+     4992.666666666667,
+     42.85246006162696
+    ],
+    "not_inserted": [
+     338.6666666666667,
+     48.880807412862296
+    ],
+    "delay": {
+     "SI": [
+      2.593807417853952,
+      0.6218130280857035
+     ],
+     "MG": [
+      182.81010434657657,
+      37.98484607216511
+     ],
+     "ME": [
+      438.6557079946407,
+      42.48842583841316
+     ],
+     "AB": [
+      128.3510031446768,
+      38.50560480920016
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      19.596666666666668,
+      3.6448914021316656
+     ],
+     "MG": [
+      142.9,
+      0.0
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      136.42666666666668,
+      10.346116823878095
+     ]
+    }
+   },
+   "S2": {
+    "veh": [
+     4992.666666666667,
+     42.85246006162696
+    ],
+    "time_loss": [
+     608.415550907099,
+     34.921726312147435
+    ],
+    "travel_time": [
+     682.5742190034925,
+     34.68047878266391
+    ],
+    "co2_g": [
+     188.5025977336294,
+     23.725577698250227
+    ],
+    "ped_time_loss": [
+     37.48270576131687,
+     1.1472149326740135
+    ],
+    "teleports": [
+     1.3333333333333333,
+     0.5773502691896257
+    ],
+    "unfinished": [
+     0,
+     0.0
+    ],
+    "scheduled": [
+     4992.666666666667,
+     42.85246006162696
+    ],
+    "not_inserted": [
+     0,
+     0.0
+    ],
+    "delay": {
+     "SI": [
+      1.9591852463317767,
+      0.2234781327994134
+     ],
+     "MG": [
+      100.36095535162355,
+      2.852683081150147
+     ],
+     "ME": [
+      118.78248114327963,
+      3.3614740838140076
+     ],
+     "AB": [
+      139.60391150172285,
+      49.4886765351788
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      17.14,
+      1.6368567438844492
+     ],
+     "MG": [
+      142.4,
+      0.0
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      139.56,
+      4.919024293495617
+     ]
+    }
+   },
+   "S3": {
+    "veh": [
+     4873.333333333333,
+     50.163067423487306
+    ],
+    "time_loss": [
+     667.6914149062919,
+     44.08068499796134
+    ],
+    "travel_time": [
+     740.8957777595558,
+     44.12006983477275
+    ],
+    "co2_g": [
+     204.7406056183023,
+     16.507958878290363
+    ],
+    "ped_time_loss": [
+     15.259279835390947,
+     0.85523459807158
+    ],
+    "teleports": [
+     1.6666666666666667,
+     2.0816659994661326
+    ],
+    "unfinished": [
+     75,
+     3.4641016151377544
+    ],
+    "scheduled": [
+     4992.666666666667,
+     42.85246006162696
+    ],
+    "not_inserted": [
+     119.33333333333333,
+     7.637626158259733
+    ],
+    "delay": {
+     "SI": [
+      2.6681032232038713,
+      0.4419367610436406
+     ],
+     "MG": [
+      106.8566360131566,
+      1.9075207340610505
+     ],
+     "ME": [
+      131.02805317819502,
+      1.9217787034392235
+     ],
+     "AB": [
+      138.74038348937,
+      36.42178472168251
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      20.433333333333334,
+      3.3902408960623034
+     ],
+     "MG": [
+      142.9,
+      0.0
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   },
+   "S4": {
+    "veh": [
+     4973,
+     27.184554438136374
+    ],
+    "time_loss": [
+     680.548156577838,
+     18.989019921342756
+    ],
+    "travel_time": [
+     753.7596114297899,
+     18.873881262701396
+    ],
+    "co2_g": [
+     223.7875923461694,
+     15.266831789061714
+    ],
+    "ped_time_loss": [
+     15.334043209876544,
+     0.45168781280801995
+    ],
+    "teleports": [
+     6.333333333333333,
+     0.5773502691896257
+    ],
+    "unfinished": [
+     73.66666666666667,
+     4.041451884327381
+    ],
+    "scheduled": [
+     4992.666666666667,
+     42.85246006162696
+    ],
+    "not_inserted": [
+     19.666666666666668,
+     16.010413278030438
+    ],
+    "delay": {
+     "SI": [
+      1.7647447704612798,
+      0.07506373320076754
+     ],
+     "MG": [
+      99.05735130078637,
+      3.39695375022524
+     ],
+     "ME": [
+      171.73964927696147,
+      19.3751228457412
+     ],
+     "AB": [
+      160.74780843540415,
+      20.547160319222368
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      17.18,
+      0.8660254037844386
+     ],
+     "MG": [
+      142.4,
+      0.0
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   }
+  },
+  "thu_pm": {
+   "S0": {
+    "veh": [
+     4879.333333333333,
+     8.962886439832502
+    ],
+    "time_loss": [
+     560.0683135377456,
+     55.00422022974307
+    ],
+    "travel_time": [
+     633.6204673747694,
+     54.85952718683401
+    ],
+    "co2_g": [
+     230.27446103183357,
+     9.636884203141289
+    ],
+    "ped_time_loss": [
+     28.840555555555554,
+     1.9738971140640866
+    ],
+    "teleports": [
+     2,
+     1.0
+    ],
+    "unfinished": [
+     0,
+     0.0
+    ],
+    "scheduled": [
+     4879.333333333333,
+     8.962886439832502
+    ],
+    "not_inserted": [
+     0,
+     0.0
+    ],
+    "delay": {
+     "SI": [
+      2.2968009751698473,
+      0.32901876168418104
+     ],
+     "MG": [
+      115.66033566321991,
+      11.88360587414618
+     ],
+     "ME": [
+      144.1575800763585,
+      37.48343147540183
+     ],
+     "AB": [
+      194.2163054288882,
+      9.019831238304146
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      17.56,
+      1.0252804494381034
+     ],
+     "MG": [
+      142.9,
+      0.0
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   },
+   "S1": {
+    "veh": [
+     4878,
+     8.18535277187245
+    ],
+    "time_loss": [
+     690.4602199074403,
+     101.07458176884397
+    ],
+    "travel_time": [
+     763.1462840490835,
+     100.26845983894249
+    ],
+    "co2_g": [
+     200.5615579181843,
+     22.473114673396182
+    ],
+    "ped_time_loss": [
+     40.83849794238683,
+     2.489089989168376
+    ],
+    "teleports": [
+     17.333333333333332,
+     3.511884584284246
+    ],
+    "unfinished": [
+     75.33333333333333,
+     67.00248751601193
+    ],
+    "scheduled": [
+     4879.333333333333,
+     8.962886439832502
+    ],
+    "not_inserted": [
+     1.3333333333333333,
+     2.309401076758503
+    ],
+    "delay": {
+     "SI": [
+      1.8764155676914989,
+      0.2951982497114563
+     ],
+     "MG": [
+      82.20292390392777,
+      20.87476013211644
+     ],
+     "ME": [
+      155.7723364342342,
+      17.9422458992256
+     ],
+     "AB": [
+      197.6834963204538,
+      18.466913995032105
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      17.463333333333335,
+      0.3752776749732559
+     ],
+     "MG": [
+      142.87333333333333,
+      0.02516611478424118
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   },
+   "S2": {
+    "veh": [
+     4879.333333333333,
+     8.962886439832502
+    ],
+    "time_loss": [
+     532.4070646020682,
+     29.458436420324695
+    ],
+    "travel_time": [
+     605.7451653281488,
+     29.515678406794635
+    ],
+    "co2_g": [
+     219.39640939980794,
+     9.198613520414685
+    ],
+    "ped_time_loss": [
+     34.41891975308642,
+     2.3883611104310702
+    ],
+    "teleports": [
+     1.6666666666666667,
+     2.0816659994661326
+    ],
+    "unfinished": [
+     0,
+     0.0
+    ],
+    "scheduled": [
+     4879.333333333333,
+     8.962886439832502
+    ],
+    "not_inserted": [
+     0,
+     0.0
+    ],
+    "delay": {
+     "SI": [
+      1.8435500454051887,
+      0.24277986501969695
+     ],
+     "MG": [
+      103.87843502787818,
+      7.797941774121958
+     ],
+     "ME": [
+      126.63695890550693,
+      7.349040522900485
+     ],
+     "AB": [
+      195.93835148301505,
+      13.90670417104166
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      16.30666666666667,
+      0.1553490693030807
+     ],
+     "MG": [
+      142.4,
+      0.0
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   },
+   "S3": {
+    "veh": [
+     4879.333333333333,
+     8.962886439832502
+    ],
+    "time_loss": [
+     595.5878229258135,
+     56.48014087133697
+    ],
+    "travel_time": [
+     669.1368539618011,
+     56.337022459927596
+    ],
+    "co2_g": [
+     226.1687617617503,
+     4.14735090523244
+    ],
+    "ped_time_loss": [
+     16.522139917695473,
+     0.7397656173821363
+    ],
+    "teleports": [
+     2,
+     1.0
+    ],
+    "unfinished": [
+     0,
+     0.0
+    ],
+    "scheduled": [
+     4879.333333333333,
+     8.962886439832502
+    ],
+    "not_inserted": [
+     0,
+     0.0
+    ],
+    "delay": {
+     "SI": [
+      2.49562712795987,
+      0.42427292695561347
+     ],
+     "MG": [
+      114.06312968170765,
+      5.943204170350702
+     ],
+     "ME": [
+      121.34222920618856,
+      20.840801360008047
+     ],
+     "AB": [
+      198.99314981200772,
+      8.693874507232385
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      16.71,
+      0.19924858845171206
+     ],
+     "MG": [
+      142.9,
+      0.0
+     ],
+     "ME": [
+      142.4,
+      0.0
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   },
+   "S4": {
+    "veh": [
+     4859,
+     19.078784028338912
+    ],
+    "time_loss": [
+     637.7415991106369,
+     40.36262947836251
+    ],
+    "travel_time": [
+     710.079557683144,
+     40.04185361037322
+    ],
+    "co2_g": [
+     170.91551153535912,
+     12.212424844859243
+    ],
+    "ped_time_loss": [
+     15.211615226337448,
+     0.353796395021507
+    ],
+    "teleports": [
+     6,
+     1.0
+    ],
+    "unfinished": [
+     73,
+     22.715633383201094
+    ],
+    "scheduled": [
+     4879.333333333333,
+     8.962886439832502
+    ],
+    "not_inserted": [
+     20.333333333333332,
+     24.826061575153908
+    ],
+    "delay": {
+     "SI": [
+      1.5609790565758592,
+      0.2630064380658638
+     ],
+     "MG": [
+      106.959113054284,
+      2.2746497784252697
+     ],
+     "ME": [
+      39.7687727863098,
+      21.316584374868523
+     ],
+     "AB": [
+      199.21197426097177,
+      13.554162062360348
+     ]
+    },
+    "max_queue": {
+     "SI": [
+      17.833333333333332,
+      1.141767635437847
+     ],
+     "MG": [
+      142.4,
+      0.0
+     ],
+     "ME": [
+      142.37666666666667,
+      0.020816659994658322
+     ],
+     "AB": [
+      142.4,
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "validation": {
+  "wed_am": [
+   {
+    "station": "SI",
+    "movement": "USM side>Sunrise outer",
+    "observed": 284,
+    "simulated": 255,
+    "GEH": 1.77
+   },
+   {
+    "station": "SI",
+    "movement": "Sunrise outer>USM side",
+    "observed": 283,
+    "simulated": 278,
+    "GEH": 0.3
+   },
+   {
+    "station": "SI",
+    "movement": "USM side>Sinamar II",
+    "observed": 256,
+    "simulated": 260,
+    "GEH": 0.25
+   },
+   {
+    "station": "SI",
+    "movement": "Sinamar II>USM side",
+    "observed": 99,
+    "simulated": 96.7,
+    "GEH": 0.24
+   },
+   {
+    "station": "SI",
+    "movement": "Sunrise outer>Sinamar II",
+    "observed": 28,
+    "simulated": 28.3,
+    "GEH": 0.06
+   },
+   {
+    "station": "SI",
+    "movement": "Sinamar II>Sunrise outer",
+    "observed": 18,
+    "simulated": 17.7,
+    "GEH": 0.08
+   },
+   {
+    "station": "MG",
+    "movement": "USM Avenue>Main Gate",
+    "observed": 615,
+    "simulated": 549,
+    "GEH": 2.74
+   },
+   {
+    "station": "MG",
+    "movement": "USM Avenue>Sunset",
+    "observed": 276,
+    "simulated": 254.7,
+    "GEH": 1.31
+   },
+   {
+    "station": "MG",
+    "movement": "USM Avenue>Sunrise",
+    "observed": 163,
+    "simulated": 152,
+    "GEH": 0.88
+   },
+   {
+    "station": "MG",
+    "movement": "Sunset>Sunrise",
+    "observed": 384,
+    "simulated": 367.3,
+    "GEH": 0.86
+   },
+   {
+    "station": "MG",
+    "movement": "Sunset>Main Gate",
+    "observed": 260,
+    "simulated": 177,
+    "GEH": 5.62
+   },
+   {
+    "station": "MG",
+    "movement": "Sunrise>Main Gate",
+    "observed": 193,
+    "simulated": 189.3,
+    "GEH": 0.27
+   },
+   {
+    "station": "MG",
+    "movement": "Sunrise>Sunset",
+    "observed": 170,
+    "simulated": 165.7,
+    "GEH": 0.33
+   },
+   {
+    "station": "ME",
+    "movement": "Main Gate side>Mercado",
+    "observed": 279,
+    "simulated": 272.7,
+    "GEH": 0.38
+   },
+   {
+    "station": "ME",
+    "movement": "Main Gate side>Abellera side",
+    "observed": 350,
+    "simulated": 331.7,
+    "GEH": 0.99
+   },
+   {
+    "station": "ME",
+    "movement": "Mercado>Main Gate side",
+    "observed": 314,
+    "simulated": 312,
+    "GEH": 0.11
+   },
+   {
+    "station": "ME",
+    "movement": "Mercado>Abellera side",
+    "observed": 138,
+    "simulated": 139.3,
+    "GEH": 0.11
+   },
+   {
+    "station": "ME",
+    "movement": "Abellera side>Mercado",
+    "observed": 191,
+    "simulated": 159.3,
+    "GEH": 2.39
+   },
+   {
+    "station": "ME",
+    "movement": "Abellera side>Main Gate side",
+    "observed": 348,
+    "simulated": 327.3,
+    "GEH": 1.12
+   },
+   {
+    "station": "ME",
+    "movement": "Exit Gate>Mercado",
+    "observed": 357,
+    "simulated": 253.3,
+    "GEH": 5.93
+   },
+   {
+    "station": "ME",
+    "movement": "Exit Gate>Main Gate side",
+    "observed": 261,
+    "simulated": 172.3,
+    "GEH": 6.02
+   },
+   {
+    "station": "ME",
+    "movement": "Exit Gate>Abellera side",
+    "observed": 89,
+    "simulated": 57.7,
+    "GEH": 3.66
+   },
+   {
+    "station": "AB",
+    "movement": "Abellera>Miracle",
+    "observed": 46,
+    "simulated": 46.3,
+    "GEH": 0.05
+   },
+   {
+    "station": "AB",
+    "movement": "Abellera>Aringay",
+    "observed": 245,
+    "simulated": 245,
+    "GEH": 0.0
+   },
+   {
+    "station": "AB",
+    "movement": "Abellera>Sunset",
+    "observed": 60,
+    "simulated": 59.7,
+    "GEH": 0.04
+   },
+   {
+    "station": "AB",
+    "movement": "Aringay>Sunset",
+    "observed": 312,
+    "simulated": 256.3,
+    "GEH": 3.3
+   },
+   {
+    "station": "AB",
+    "movement": "Aringay>Abellera",
+    "observed": 407,
+    "simulated": 327.7,
+    "GEH": 4.14
+   },
+   {
+    "station": "AB",
+    "movement": "Aringay>Miracle",
+    "observed": 180,
+    "simulated": 146.7,
+    "GEH": 2.61
+   },
+   {
+    "station": "AB",
+    "movement": "Sunset>Abellera",
+    "observed": 46,
+    "simulated": 44.3,
+    "GEH": 0.25
+   },
+   {
+    "station": "AB",
+    "movement": "Sunset>Miracle",
+    "observed": 179,
+    "simulated": 178.7,
+    "GEH": 0.02
+   },
+   {
+    "station": "AB",
+    "movement": "Sunset>Aringay",
+    "observed": 267,
+    "simulated": 251.7,
+    "GEH": 0.95
+   },
+   {
+    "station": "AB",
+    "movement": "Miracle>Aringay",
+    "observed": 293,
+    "simulated": 298.3,
+    "GEH": 0.31
+   },
+   {
+    "station": "AB",
+    "movement": "Miracle>Sunset",
+    "observed": 174,
+    "simulated": 174.3,
+    "GEH": 0.03
+   },
+   {
+    "station": "AB",
+    "movement": "Miracle>Abellera",
+    "observed": 76,
+    "simulated": 70,
+    "GEH": 0.7
+   }
+  ],
+  "wed_pm": [
+   {
+    "station": "SI",
+    "movement": "USM side>Sunrise outer",
+    "observed": 487,
+    "simulated": 300,
+    "GEH": 9.43
+   },
+   {
+    "station": "SI",
+    "movement": "Sunrise outer>USM side",
+    "observed": 215,
+    "simulated": 210.3,
+    "GEH": 0.32
+   },
+   {
+    "station": "SI",
+    "movement": "USM side>Sinamar II",
+    "observed": 258,
+    "simulated": 264,
+    "GEH": 0.37
+   },
+   {
+    "station": "SI",
+    "movement": "Sinamar II>USM side",
+    "observed": 64,
+    "simulated": 64.7,
+    "GEH": 0.08
+   },
+   {
+    "station": "SI",
+    "movement": "Sunrise outer>Sinamar II",
+    "observed": 45,
+    "simulated": 42.3,
+    "GEH": 0.4
+   },
+   {
+    "station": "SI",
+    "movement": "Sinamar II>Sunrise outer",
+    "observed": 27,
+    "simulated": 26.7,
+    "GEH": 0.06
+   },
+   {
+    "station": "MG",
+    "movement": "USM Avenue>Main Gate",
+    "observed": 241,
+    "simulated": 147,
+    "GEH": 6.75
+   },
+   {
+    "station": "MG",
+    "movement": "USM Avenue>Sunset",
+    "observed": 806,
+    "simulated": 480.7,
+    "GEH": 12.83
+   },
+   {
+    "station": "MG",
+    "movement": "USM Avenue>Sunrise",
+    "observed": 456,
+    "simulated": 271.7,
+    "GEH": 9.66
+   },
+   {
+    "station": "MG",
+    "movement": "Sunset>Sunrise",
+    "observed": 587,
+    "simulated": 560.3,
+    "GEH": 1.11
+   },
+   {
+    "station": "MG",
+    "movement": "Sunset>Main Gate",
+    "observed": 87,
+    "simulated": 67.7,
+    "GEH": 2.2
+   },
+   {
+    "station": "MG",
+    "movement": "Sunrise>Main Gate",
+    "observed": 137,
+    "simulated": 133.7,
+    "GEH": 0.29
+   },
+   {
+    "station": "MG",
+    "movement": "Sunrise>Sunset",
+    "observed": 332,
+    "simulated": 322.3,
+    "GEH": 0.53
+   },
+   {
+    "station": "ME",
+    "movement": "Main Gate side>Mercado",
+    "observed": 205,
+    "simulated": 126.7,
+    "GEH": 6.08
+   },
+   {
+    "station": "ME",
+    "movement": "Main Gate side>Abellera side",
+    "observed": 403,
+    "simulated": 287,
+    "GEH": 6.25
+   },
+   {
+    "station": "ME",
+    "movement": "Mercado>Main Gate side",
+    "observed": 159,
+    "simulated": 154,
+    "GEH": 0.4
+   },
+   {
+    "station": "ME",
+    "movement": "Mercado>Abellera side",
+    "observed": 358,
+    "simulated": 356.7,
+    "GEH": 0.07
+   },
+   {
+    "station": "ME",
+    "movement": "Abellera side>Mercado",
+    "observed": 177,
+    "simulated": 156.3,
+    "GEH": 1.6
+   },
+   {
+    "station": "ME",
+    "movement": "Abellera side>Main Gate side",
+    "observed": 329,
+    "simulated": 319.7,
+    "GEH": 0.52
+   },
+   {
+    "station": "ME",
+    "movement": "Exit Gate>Mercado",
+    "observed": 416,
+    "simulated": 306.7,
+    "GEH": 5.75
+   },
+   {
+    "station": "ME",
+    "movement": "Exit Gate>Main Gate side",
+    "observed": 180,
+    "simulated": 138,
+    "GEH": 3.33
+   },
+   {
+    "station": "ME",
+    "movement": "Exit Gate>Abellera side",
+    "observed": 240,
+    "simulated": 184.3,
+    "GEH": 3.82
+   },
+   {
+    "station": "AB",
+    "movement": "Abellera>Miracle",
+    "observed": 59,
+    "simulated": 52.7,
+    "GEH": 0.85
+   },
+   {
+    "station": "AB",
+    "movement": "Abellera>Aringay",
+    "observed": 342,
+    "simulated": 304.3,
+    "GEH": 2.1
+   },
+   {
+    "station": "AB",
+    "movement": "Abellera>Sunset",
+    "observed": 58,
+    "simulated": 50.7,
+    "GEH": 0.99
+   },
+   {
+    "station": "AB",
+    "movement": "Aringay>Sunset",
+    "observed": 204,
+    "simulated": 177,
+    "GEH": 1.96
+   },
+   {
+    "station": "AB",
+    "movement": "Aringay>Abellera",
+    "observed": 155,
+    "simulated": 146,
+    "GEH": 0.73
+   },
+   {
+    "station": "AB",
+    "movement": "Aringay>Miracle",
+    "observed": 197,
+    "simulated": 177.7,
+    "GEH": 1.41
+   },
+   {
+    "station": "AB",
+    "movement": "Sunset>Abellera",
+    "observed": 120,
+    "simulated": 76,
+    "GEH": 4.44
+   },
+   {
+    "station": "AB",
+    "movement": "Sunset>Miracle",
+    "observed": 536,
+    "simulated": 499.3,
+    "GEH": 1.61
+   },
+   {
+    "station": "AB",
+    "movement": "Sunset>Aringay",
+    "observed": 494,
+    "simulated": 393.7,
+    "GEH": 4.76
+   },
+   {
+    "station": "AB",
+    "movement": "Miracle>Aringay",
+    "observed": 146,
+    "simulated": 142.7,
+    "GEH": 0.28
+   },
+   {
+    "station": "AB",
+    "movement": "Miracle>Sunset",
+    "observed": 174,
+    "simulated": 174.7,
+    "GEH": 0.05
+   },
+   {
+    "station": "AB",
+    "movement": "Miracle>Abellera",
+    "observed": 67,
+    "simulated": 68.3,
+    "GEH": 0.16
+   }
+  ],
+  "thu_pm": [
+   {
+    "station": "SI",
+    "movement": "USM side>Sunrise outer",
+    "observed": 378,
+    "simulated": 298,
+    "GEH": 4.35
+   },
+   {
+    "station": "SI",
+    "movement": "Sunrise outer>USM side",
+    "observed": 192,
+    "simulated": 189.7,
+    "GEH": 0.17
+   },
+   {
+    "station": "SI",
+    "movement": "USM side>Sinamar II",
+    "observed": 265,
+    "simulated": 266.3,
+    "GEH": 0.08
+   },
+   {
+    "station": "SI",
+    "movement": "Sinamar II>USM side",
+    "observed": 67,
+    "simulated": 69.3,
+    "GEH": 0.28
+   },
+   {
+    "station": "SI",
+    "movement": "Sunrise outer>Sinamar II",
+    "observed": 38,
+    "simulated": 36.3,
+    "GEH": 0.27
+   },
+   {
+    "station": "SI",
+    "movement": "Sinamar II>Sunrise outer",
+    "observed": 31,
+    "simulated": 31,
+    "GEH": 0.0
+   },
+   {
+    "station": "MG",
+    "movement": "USM Avenue>Main Gate",
+    "observed": 226,
+    "simulated": 173.3,
+    "GEH": 3.73
+   },
+   {
+    "station": "MG",
+    "movement": "USM Avenue>Sunset",
+    "observed": 671,
+    "simulated": 524,
+    "GEH": 6.01
+   },
+   {
+    "station": "MG",
+    "movement": "USM Avenue>Sunrise",
+    "observed": 368,
+    "simulated": 291,
+    "GEH": 4.24
+   },
+   {
+    "station": "MG",
+    "movement": "Sunset>Sunrise",
+    "observed": 576,
+    "simulated": 533.7,
+    "GEH": 1.8
+   },
+   {
+    "station": "MG",
+    "movement": "Sunset>Main Gate",
+    "observed": 79,
+    "simulated": 59,
+    "GEH": 2.41
+   },
+   {
+    "station": "MG",
+    "movement": "Sunrise>Main Gate",
+    "observed": 77,
+    "simulated": 76,
+    "GEH": 0.11
+   },
+   {
+    "station": "MG",
+    "movement": "Sunrise>Sunset",
+    "observed": 203,
+    "simulated": 203.3,
+    "GEH": 0.02
+   },
+   {
+    "station": "ME",
+    "movement": "Main Gate side>Mercado",
+    "observed": 521,
+    "simulated": 422,
+    "GEH": 4.56
+   },
+   {
+    "station": "ME",
+    "movement": "Main Gate side>Abellera side",
+    "observed": 332,
+    "simulated": 292.7,
+    "GEH": 2.23
+   },
+   {
+    "station": "ME",
+    "movement": "Mercado>Main Gate side",
+    "observed": 206,
+    "simulated": 211,
+    "GEH": 0.35
+   },
+   {
+    "station": "ME",
+    "movement": "Mercado>Abellera side",
+    "observed": 146,
+    "simulated": 150.3,
+    "GEH": 0.36
+   },
+   {
+    "station": "ME",
+    "movement": "Abellera side>Mercado",
+    "observed": 134,
+    "simulated": 110.3,
+    "GEH": 2.14
+   },
+   {
+    "station": "ME",
+    "movement": "Abellera side>Main Gate side",
+    "observed": 276,
+    "simulated": 278,
+    "GEH": 0.12
+   },
+   {
+    "station": "ME",
+    "movement": "Exit Gate>Mercado",
+    "observed": 298,
+    "simulated": 224.7,
+    "GEH": 4.54
+   },
+   {
+    "station": "ME",
+    "movement": "Exit Gate>Main Gate side",
+    "observed": 255,
+    "simulated": 188,
+    "GEH": 4.5
+   },
+   {
+    "station": "ME",
+    "movement": "Exit Gate>Abellera side",
+    "observed": 150,
+    "simulated": 116.7,
+    "GEH": 2.89
+   },
+   {
+    "station": "AB",
+    "movement": "Abellera>Miracle",
+    "observed": 104,
+    "simulated": 81,
+    "GEH": 2.39
+   },
+   {
+    "station": "AB",
+    "movement": "Abellera>Aringay",
+    "observed": 249,
+    "simulated": 192.7,
+    "GEH": 3.79
+   },
+   {
+    "station": "AB",
+    "movement": "Abellera>Sunset",
+    "observed": 331,
+    "simulated": 258,
+    "GEH": 4.25
+   },
+   {
+    "station": "AB",
+    "movement": "Aringay>Sunset",
+    "observed": 438,
+    "simulated": 283.7,
+    "GEH": 8.12
+   },
+   {
+    "station": "AB",
+    "movement": "Aringay>Abellera",
+    "observed": 176,
+    "simulated": 119.7,
+    "GEH": 4.63
+   },
+   {
+    "station": "AB",
+    "movement": "Aringay>Miracle",
+    "observed": 124,
+    "simulated": 89,
+    "GEH": 3.39
+   },
+   {
+    "station": "AB",
+    "movement": "Sunset>Abellera",
+    "observed": 200,
+    "simulated": 159.3,
+    "GEH": 3.03
+   },
+   {
+    "station": "AB",
+    "movement": "Sunset>Miracle",
+    "observed": 175,
+    "simulated": 179.7,
+    "GEH": 0.35
+   },
+   {
+    "station": "AB",
+    "movement": "Sunset>Aringay",
+    "observed": 326,
+    "simulated": 292,
+    "GEH": 1.93
+   },
+   {
+    "station": "AB",
+    "movement": "Miracle>Aringay",
+    "observed": 133,
+    "simulated": 133,
+    "GEH": 0.0
+   },
+   {
+    "station": "AB",
+    "movement": "Miracle>Sunset",
+    "observed": 491,
+    "simulated": 485.3,
+    "GEH": 0.26
+   },
+   {
+    "station": "AB",
+    "movement": "Miracle>Abellera",
+    "observed": 92,
+    "simulated": 93.7,
+    "GEH": 0.17
+   }
+  ]
+ }
+}
