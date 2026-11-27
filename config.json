@@ -1,0 +1,118 @@
+{
+  "_about": "Geometry and model settings for the Sunrise-Sunset Street corridor model. Values marked 'assumed' were not measured in the field and should be replaced when tape measurements are available (report Section 5.5).",
+  "geometry": {
+    "spacing_m": {
+      "SI-MG": 200,
+      "MG-ME": 200,
+      "ME-AB": 300,
+      "_note": "estimated from Street View capture coordinates (report Table 2.1)"
+    },
+    "side_leg_m": 150,
+    "outer_leg_m": 200,
+    "lane_width_m": 3.5,
+    "lane_width_with_roadside_parking_m": 3.0,
+    "_lanes": "one lane per direction; effective width per direction (paved lane plus usable shoulder) 3.5 m, 3.0 m where roadside parking occupies the edge. Widths were not measured (assumed); a 4.5 m test did not change the validation.",
+    "speed_kmh": {
+      "corridor": 40,
+      "side": 30,
+      "gate": 20,
+      "pothole": 10
+    },
+    "pothole_length_m": 20,
+    "midblock_access": "one unobserved side access per corridor link (dormitory driveways, Durian Avenue) absorbs differences between counts at adjacent stations"
+  },
+  "friction": {
+    "loading_dwell_s": 25,
+    "_dwell_note": "assumed; dwell was not timed in this survey",
+    "loading_zone_edges": {
+      "MG": "D22MG",
+      "ME": "D22ME"
+    },
+    "pedestrian_group_size": 5,
+    "_ped_note": "Pedestrians cross in groups; each simulated pedestrian represents a group of 5 (assumed, as in the Bai Matabay Plang model)."
+  },
+  "simulation": {
+    "warmup_s": 900,
+    "period_s": 3600,
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "step_length_s": 0.5,
+    "lateral_resolution_m": 0.8,
+    "time_to_teleport_s": 300,
+    "traffic_aide_cycle_s": 60
+  },
+  "scenarios": {
+    "S0": {
+      "name": "Existing conditions",
+      "recs": [],
+      "priority_control": false,
+      "curbside": false,
+      "aide_MG": false
+    },
+    "S1": {
+      "name": "Priority signs and markings",
+      "recs": [
+        "R4",
+        "R5",
+        "R6.1",
+        "R7",
+        "R10"
+      ],
+      "priority_control": true,
+      "curbside": false,
+      "aide_MG": false
+    },
+    "S2": {
+      "name": "Curbside management and pavement repair",
+      "recs": [
+        "R1",
+        "R12",
+        "R13"
+      ],
+      "priority_control": false,
+      "curbside": true,
+      "aide_MG": false
+    },
+    "S3": {
+      "name": "Peak-hour traffic aide and crosswalk at MG",
+      "recs": [
+        "R6.2",
+        "R8"
+      ],
+      "priority_control": false,
+      "curbside": false,
+      "aide_MG": true
+    },
+    "S4": {
+      "name": "Combined (S1 + S2 + S3)",
+      "recs": [
+        "R1",
+        "R4-R8",
+        "R10",
+        "R12",
+        "R13"
+      ],
+      "priority_control": true,
+      "curbside": true,
+      "aide_MG": true
+    }
+  },
+  "behaviour": {
+    "_about": "Gap acceptance at junctions without signs (calibrated so the existing-conditions model passes the observed turning counts).",
+    "jmTimegapMinor": "0.3",
+    "jmCrossingGap": "2",
+    "jmIgnoreFoeProb_small": "1.0",
+    "jmIgnoreFoeSpeed": "8",
+    "impatience": "1.0",
+    "time_to_impatience_s": 10,
+    "jmIgnoreFoeProb_with_signs": "0.2",
+    "_with_signs": "With STOP/YIELD signs and stop lines (S1, S4) small vehicles are assumed to force gaps less often.",
+    "two_wheeler_filter_prob": "1.0",
+    "two_wheeler_filter_speed": "15",
+    "two_wheeler_filter_prob_with_signs": "0.7",
+    "_two_wheelers": "Motorcycles and bicycles filter between crossing vehicles (observed short gaps, horn use); modelled as ignoring junction foes. Junction collisions are not checked."
+  }
+}

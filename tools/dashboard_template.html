@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USM Sunrise–Sunset Street TIA – SUMO dashboard</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:#ffffff;--surface-2:#f6f6f4;--border:#e2e2de;--text-primary:#191919;--text-secondary:#666666;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--grid:#ececec}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#191919;--surface-2:#222222;--border:#333;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--grid:#2c2c2c}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.viz-root{background:var(--surface-1);color:var(--text-primary);min-height:100vh}
+header{padding:28px 32px 12px;max-width:1180px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--text-secondary);margin:0}
+main{max-width:1180px;margin:auto;padding:0 32px 48px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:16px 0}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 14px;font:inherit;color:var(--text-secondary);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--text-primary);border-color:var(--text-primary)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 16px}
+select{font:inherit;padding:5px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
+.card{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.tile .v{font-size:24px;font-weight:600}
+.tile .l{color:var(--text-secondary);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+th{color:var(--text-secondary);font-weight:500}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);margin:4px 0 8px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg text{fill:var(--text-secondary);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;padding:6px 9px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;z-index:9}
+.note{color:var(--text-secondary);font-size:12.5px}
+.bad{font-weight:600}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+<h1>Sunrise–Sunset Street corridor beside USM, Kabacan — traffic microsimulation</h1>
+<p class="sub">Traffic Impact Assessment of four unsignalised intersections (SI, MG, ME, AB). Field counts of 11–12 November 2026; SUMO model of existing conditions and recommended measures.</p>
+</header>
+<main>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="res">Scenario results</button>
+<button role="tab" aria-selected="false" data-tab="val">Validation</button>
+<button role="tab" aria-selected="false" data-tab="field">Field counts</button>
+<button role="tab" aria-selected="false" data-tab="about">Model &amp; assumptions</button>
+</div>
+
+<section id="res">
+<div class="row"><label>Survey hour <select id="caseSel"></select></label></div>
+<div class="tiles" id="tiles"></div>
+<div class="card"><strong>Mean delay per vehicle at each intersection (s)</strong>
+<div class="legend" id="legDelay"></div><div id="chartDelay"></div></div>
+<div class="card"><strong>Results table</strong> <span class="note">(mean of seeds; ± = standard deviation)</span><div id="tblRes"></div></div>
+</section>
+
+<section id="val" hidden>
+<div class="row"><label>Survey hour <select id="caseSel2"></select></label></div>
+<div class="card"><strong>Observed vs simulated turning volumes, existing conditions (S0)</strong>
+<p class="note">GEH &lt; 5 is the usual acceptance criterion for an hourly movement volume; at least 85% of movements should meet it.</p>
+<div id="valSummary"></div><div id="tblVal"></div></div>
+</section>
+
+<section id="field" hidden>
+<div class="row"><label>Survey hour <select id="caseSel3"></select></label></div>
+<div class="card"><strong>Turning-movement counts (veh/h)</strong><div id="tblField"></div></div>
+<div class="card"><strong>Pedestrian crossings (per hour)</strong><div id="tblPed"></div></div>
+</section>
+
+<section id="about" hidden>
+<div class="card" id="aboutTxt"></div>
+</section>
+</main>
+<div class="tip" id="tip"></div>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const ST = ["SI","MG","ME","AB"], NAMES={SI:"Sinamar II",MG:"Main Gate",ME:"Mercado / Exit Gate",AB:"Abellera"};
+const R = DATA.results, F = DATA.field, C = DATA.config;
+const cases = Object.keys(R.summary), scen = Object.keys(R.scenarios);
+const col = i => `var(--s${i+1})`;
+const fmt = (v,d=1)=>Number(v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const tip = document.getElementById("tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.display="block";tip.style.left=(e.clientX+12)+"px";tip.style.top=(e.clientY+12)+"px"}
+function hideTip(){tip.style.display="none"}
+
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  ["res","val","field","about"].forEach(id=>document.getElementById(id).hidden=(id!==b.dataset.tab));
+});
+for (const id of ["caseSel","caseSel2","caseSel3"]) {
+  const s=document.getElementById(id);
+  const list = id==="caseSel3" ? Object.keys(F.cases) : cases;
+  list.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=(F.cases[c]||{}).label||c;s.appendChild(o)});
+}
+
+function drawDelay(c){
+  const S=R.summary[c], W=Math.min(1100,document.getElementById("chartDelay").clientWidth||900), H=300, m={l:46,r:10,t:10,b:28};
+  const vals=[]; scen.forEach(s=>ST.forEach(j=>vals.push(S[s].delay[j][0])));
+  const ymax=Math.max(...vals)*1.12||1, gw=(W-m.l-m.r)/ST.length, bw=Math.min(28,(gw*0.8)/scen.length);
+  const y=v=>m.t+(H-m.t-m.b)*(1-v/ymax);
+  let svg=`<svg width="${W}" height="${H}" role="img" aria-label="Delay by intersection and scenario">`;
+  const step=Math.pow(10,Math.floor(Math.log10(ymax)))/ (ymax/Math.pow(10,Math.floor(Math.log10(ymax)))>5?1:2);
+  for(let v=0;v<=ymax;v+=step){svg+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${fmt(v,0)}</text>`}
+  ST.forEach((j,gi)=>{
+    const x0=m.l+gi*gw+(gw-bw*scen.length)/2;
+    scen.forEach((s,k)=>{const v=S[s].delay[j][0], x=x0+k*bw, yy=y(v), h=Math.max(0,y(0)-yy);
+      svg+=`<path d="M${x+1},${y(0)} v${-Math.max(0,h-3)} q0,-3 3,-3 h${bw-8} q3,0 3,3 v${Math.max(0,h-3)} z" fill="${col(k)}" data-t="<b>${j} – ${NAMES[j]}</b><br>${s} ${R.scenarios[s]}<br>Delay ${fmt(v)} s/veh (± ${fmt(S[s].delay[j][1])})<br>Max queue ${fmt(S[s].max_queue[j][0],0)} m"/>`;
+      svg+=`<rect x="${x}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent" data-t="<b>${j} – ${NAMES[j]}</b><br>${s} ${R.scenarios[s]}<br>Delay ${fmt(v)} s/veh (± ${fmt(S[s].delay[j][1])})<br>Max queue ${fmt(S[s].max_queue[j][0],0)} m"/>`});
+    svg+=`<text x="${m.l+gi*gw+gw/2}" y="${H-8}" text-anchor="middle">${j} ${NAMES[j]}</text>`;
+  });
+  svg+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--text-secondary)"/></svg>`;
+  const el=document.getElementById("chartDelay"); el.innerHTML=svg;
+  el.querySelectorAll("[data-t]").forEach(n=>{n.onmousemove=e=>showTip(e,n.dataset.t);n.onmouseleave=hideTip});
+  document.getElementById("legDelay").innerHTML=scen.map((s,k)=>`<span><i class="sw" style="background:${col(k)}"></i>${s} ${R.scenarios[s]}</span>`).join("");
+}
+function renderRes(){
+  const c=document.getElementById("caseSel").value, S=R.summary[c], b=S.S0, last=scen[scen.length-1], L=S[last];
+  const pct=(a,z)=>((z-a)/a*100);
+  document.getElementById("tiles").innerHTML=[
+    [fmt(b.veh[0],0),"vehicles in the analysis hour"],
+    [fmt(b.time_loss[0])+" s","time loss per vehicle, existing (S0)"],
+    [fmt(L.time_loss[0])+" s",`time loss per vehicle, ${last} ${R.scenarios[last]}`],
+    [(pct(b.time_loss[0],L.time_loss[0])>0?"+":"")+fmt(pct(b.time_loss[0],L.time_loss[0]),0)+"%","change in time loss, "+last+" vs S0"]
+  ].map(t=>`<div class="tile"><div class="v">${t[0]}</div><div class="l">${t[1]}</div></div>`).join("");
+  drawDelay(c);
+  let h=`<table><tr><th>Scenario</th><th>Time loss (s/veh)</th><th>Travel time (s)</th>${ST.map(j=>`<th>${j} delay (s)</th>`).join("")}<th>Ped. time loss (s)</th><th>CO₂ (g/veh)</th></tr>`;
+  scen.forEach(s=>{const r=S[s];h+=`<tr><td>${s} ${R.scenarios[s]}</td><td>${fmt(r.time_loss[0])} ± ${fmt(r.time_loss[1])}</td><td>${fmt(r.travel_time[0])}</td>${ST.map(j=>`<td>${fmt(r.delay[j][0])}</td>`).join("")}<td>${fmt(r.ped_time_loss[0])}</td><td>${fmt(r.co2_g[0])}</td></tr>`});
+  document.getElementById("tblRes").innerHTML=h+"</table>";
+}
+function renderVal(){
+  const c=document.getElementById("caseSel2").value, V=R.validation[c]||[];
+  const ok=V.filter(r=>r.GEH<5).length;
+  document.getElementById("valSummary").innerHTML=`<p><b>${ok} of ${V.length}</b> movements (${fmt(ok/V.length*100,0)}%) have GEH &lt; 5.</p>`;
+  let h=`<table><tr><th>Station</th><th class="l">Movement</th><th>Observed</th><th>Simulated</th><th>GEH</th></tr>`;
+  V.forEach(r=>h+=`<tr><td>${r.station}</td><td class="l">${r.movement.replace(">"," → ")}</td><td>${r.observed}</td><td>${fmt(r.simulated,0)}</td><td class="${r.GEH>=5?"bad":""}">${fmt(r.GEH,1)}${r.GEH>=5?" ✗":""}</td></tr>`);
+  document.getElementById("tblVal").innerHTML=h+"</table>";
+}
+function renderField(){
+  const c=document.getElementById("caseSel3").value, K=F.cases[c];
+  let h=`<table><tr><th>Station</th><th>Group</th><th class="l">Movement</th><th>veh/h</th></tr>`;
+  ST.forEach(j=>Object.entries(K.counts[j]).forEach(([m,v],i)=>h+=`<tr><td>${i?"":j}</td><td>${i?"":K.groups[j]}</td><td class="l">${m.replace(">"," → ")}</td><td>${v}</td></tr>`));
+  document.getElementById("tblField").innerHTML=h+"</table>";
+  let p=`<table><tr><th>Station</th><th class="l">Crossing</th><th>per hour</th></tr>`;
+  ST.forEach(j=>Object.entries(F.pedestrians[j]).forEach(([m,v])=>p+=`<tr><td>${j}</td><td class="l">${m}</td><td>${v}</td></tr>`));
+  document.getElementById("tblPed").innerHTML=p+`</table><p class="note">${F.pedestrians._about}</p>`;
+}
+document.getElementById("aboutTxt").innerHTML=`<p><b>Scenarios.</b></p><ul>${scen.map(s=>`<li>${s} – ${C.scenarios[s].name}${C.scenarios[s].recs.length?" (report "+C.scenarios[s].recs.join(", ")+")":""}</li>`).join("")}</ul>
+<p><b>Demand.</b> Vehicle routes were sampled with SUMO routeSampler so that every counted turning movement is reproduced; an unobserved side access on each corridor link absorbs differences between counts made by different groups at adjacent stations. Class shares: ${Object.entries(F.composition).filter(([k])=>!k.startsWith("_")).map(([k,v])=>k+" "+fmt(v*100,1)+"%").join(", ")}.</p>
+<p><b>Network.</b> ${C.geometry._lanes}. Spacing SI–MG ${C.geometry.spacing_m["SI-MG"]} m, MG–ME ${C.geometry.spacing_m["MG-ME"]} m, ME–AB ${C.geometry.spacing_m["ME-AB"]} m (from Street View coordinates).</p>
+<p><b>Behaviour.</b> ${C.behaviour._two_wheelers} ${C.behaviour._with_signs}</p>
+<p><b>Simulation.</b> ${C.simulation.warmup_s/60}-min warm-up, ${C.simulation.period_s/60}-min analysis hour, seeds ${C.simulation.seeds.join(", ")}, sublane model (${C.simulation.lateral_resolution_m} m), step ${C.simulation.step_length_s} s. Time loss includes waiting to enter the network.</p>
+<p class="note">Delay and queue length were not measured in the field, so simulated delays are model estimates. Use them to compare scenarios, not as measured Level of Service.</p>`;
+["caseSel","caseSel2","caseSel3"].forEach((id,i)=>document.getElementById(id).onchange=[renderRes,renderVal,renderField][i]);
+renderRes();renderVal();renderField();
+window.addEventListener("resize",()=>drawDelay(document.getElementById("caseSel").value));
+</script>
+</body>
+</html>

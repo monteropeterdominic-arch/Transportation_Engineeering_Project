@@ -1,0 +1,201 @@
+{
+  "_about": "Turning-movement counts (veh/h) from the group count sheets of the USM Sunrise-Sunset Street TIA (Tables 4.3-4.6 of the report). Section B counted all four stations on Wed 11 Nov 2026, Section A on Thu 12 Nov 2026. Thu AM is not simulated because A-G7 (AB) did not label its turns and its total is an outlier. A-G4 Avenue->Sunset uses the classified cells (671), not the sheet total (971).",
+  "cases": {
+    "wed_am": {
+      "label": "Wed 11 Nov, 6:30-7:30 AM",
+      "groups": {
+        "SI": "B-G1",
+        "MG": "B-G3",
+        "ME": "B-G5",
+        "AB": "B-G7"
+      },
+      "counts": {
+        "SI": {
+          "USM side>Sunrise outer": 284,
+          "Sunrise outer>USM side": 283,
+          "USM side>Sinamar II": 256,
+          "Sinamar II>USM side": 99,
+          "Sunrise outer>Sinamar II": 28,
+          "Sinamar II>Sunrise outer": 18
+        },
+        "MG": {
+          "USM Avenue>Main Gate": 615,
+          "USM Avenue>Sunset": 276,
+          "USM Avenue>Sunrise": 163,
+          "Sunset>Sunrise": 384,
+          "Sunset>Main Gate": 260,
+          "Sunrise>Main Gate": 193,
+          "Sunrise>Sunset": 170
+        },
+        "ME": {
+          "Main Gate side>Mercado": 279,
+          "Main Gate side>Abellera side": 350,
+          "Mercado>Main Gate side": 314,
+          "Mercado>Abellera side": 138,
+          "Abellera side>Mercado": 191,
+          "Abellera side>Main Gate side": 348,
+          "Exit Gate>Mercado": 357,
+          "Exit Gate>Main Gate side": 261,
+          "Exit Gate>Abellera side": 89
+        },
+        "AB": {
+          "Abellera>Miracle": 46,
+          "Abellera>Aringay": 245,
+          "Abellera>Sunset": 60,
+          "Aringay>Sunset": 312,
+          "Aringay>Abellera": 407,
+          "Aringay>Miracle": 180,
+          "Sunset>Abellera": 46,
+          "Sunset>Miracle": 179,
+          "Sunset>Aringay": 267,
+          "Miracle>Aringay": 293,
+          "Miracle>Sunset": 174,
+          "Miracle>Abellera": 76
+        }
+      }
+    },
+    "wed_pm": {
+      "label": "Wed 11 Nov, 4:30-5:30 PM",
+      "groups": {
+        "SI": "B-G2",
+        "MG": "B-G4",
+        "ME": "B-G6",
+        "AB": "B-G8"
+      },
+      "counts": {
+        "SI": {
+          "USM side>Sunrise outer": 487,
+          "Sunrise outer>USM side": 215,
+          "USM side>Sinamar II": 258,
+          "Sinamar II>USM side": 64,
+          "Sunrise outer>Sinamar II": 45,
+          "Sinamar II>Sunrise outer": 27
+        },
+        "MG": {
+          "USM Avenue>Main Gate": 241,
+          "USM Avenue>Sunset": 806,
+          "USM Avenue>Sunrise": 456,
+          "Sunset>Sunrise": 587,
+          "Sunset>Main Gate": 87,
+          "Sunrise>Main Gate": 137,
+          "Sunrise>Sunset": 332
+        },
+        "ME": {
+          "Main Gate side>Mercado": 205,
+          "Main Gate side>Abellera side": 403,
+          "Mercado>Main Gate side": 159,
+          "Mercado>Abellera side": 358,
+          "Abellera side>Mercado": 177,
+          "Abellera side>Main Gate side": 329,
+          "Exit Gate>Mercado": 416,
+          "Exit Gate>Main Gate side": 180,
+          "Exit Gate>Abellera side": 240
+        },
+        "AB": {
+          "Abellera>Miracle": 59,
+          "Abellera>Aringay": 342,
+          "Abellera>Sunset": 58,
+          "Aringay>Sunset": 204,
+          "Aringay>Abellera": 155,
+          "Aringay>Miracle": 197,
+          "Sunset>Abellera": 120,
+          "Sunset>Miracle": 536,
+          "Sunset>Aringay": 494,
+          "Miracle>Aringay": 146,
+          "Miracle>Sunset": 174,
+          "Miracle>Abellera": 67
+        }
+      }
+    },
+    "thu_pm": {
+      "label": "Thu 12 Nov, 4:30-5:30 PM",
+      "groups": {
+        "SI": "A-G2",
+        "MG": "A-G4",
+        "ME": "A-G6",
+        "AB": "A-G8"
+      },
+      "counts": {
+        "SI": {
+          "USM side>Sunrise outer": 378,
+          "Sunrise outer>USM side": 192,
+          "USM side>Sinamar II": 265,
+          "Sinamar II>USM side": 67,
+          "Sunrise outer>Sinamar II": 38,
+          "Sinamar II>Sunrise outer": 31
+        },
+        "MG": {
+          "USM Avenue>Main Gate": 226,
+          "USM Avenue>Sunset": 671,
+          "USM Avenue>Sunrise": 368,
+          "Sunset>Sunrise": 576,
+          "Sunset>Main Gate": 79,
+          "Sunrise>Main Gate": 77,
+          "Sunrise>Sunset": 203
+        },
+        "ME": {
+          "Main Gate side>Mercado": 521,
+          "Main Gate side>Abellera side": 332,
+          "Mercado>Main Gate side": 206,
+          "Mercado>Abellera side": 146,
+          "Abellera side>Mercado": 134,
+          "Abellera side>Main Gate side": 276,
+          "Exit Gate>Mercado": 298,
+          "Exit Gate>Main Gate side": 255,
+          "Exit Gate>Abellera side": 150
+        },
+        "AB": {
+          "Abellera>Miracle": 104,
+          "Abellera>Aringay": 249,
+          "Abellera>Sunset": 331,
+          "Aringay>Sunset": 438,
+          "Aringay>Abellera": 176,
+          "Aringay>Miracle": 124,
+          "Sunset>Abellera": 200,
+          "Sunset>Miracle": 175,
+          "Sunset>Aringay": 326,
+          "Miracle>Aringay": 133,
+          "Miracle>Sunset": 491,
+          "Miracle>Abellera": 92
+        }
+      }
+    }
+  },
+  "composition": {
+    "_about": "Corridor-wide class shares (vehicle-weighted mean of Table 4.1). The split of three-wheelers into motor-tricycles and traysikad uses the only count that separates them clearly at a gate (A-G6: 203 tricycles, 419 traysikad).",
+    "motorcycle": 0.533,
+    "tricycle": 0.112,
+    "traysikad": 0.231,
+    "car": 0.1,
+    "puj": 0.005,
+    "truck": 0.003,
+    "bicycle": 0.016
+  },
+  "pedestrians": {
+    "_about": "Crossings per hour. MG directional split is from A-G4 (Thu PM), the only directional pedestrian count; it is applied to every case. Other sites use the highest recorded count, assigned to the corridor leg at the gate side.",
+    "MG": {
+      "across Sunset, gate side to Avenue side": 815,
+      "across Sunset, Avenue side to gate side": 249,
+      "across Sunrise": 216,
+      "across USM Avenue": 115
+    },
+    "ME": {
+      "across Sunset (Main Gate side)": 71
+    },
+    "SI": {
+      "across Sunrise (USM side)": 133
+    },
+    "AB": {
+      "across Sunset": 51
+    }
+  },
+  "friction": {
+    "tricycle_loading_events_per_h": {
+      "MG": 21,
+      "ME": 21,
+      "_note": "MG from B-G3; ME not counted, assumed equal to MG"
+    },
+    "parked_vehicles_MG": 59,
+    "pothole_SI": "Vehicles slowed to avoid potholes at the Sinamar II mouth; one tricycle stuck (A-G2)"
+  }
+}
