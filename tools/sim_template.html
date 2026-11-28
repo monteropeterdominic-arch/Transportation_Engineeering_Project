@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunrise–Sunset Corridor · SUMO Simulation Playback</title>
+<style>
+  :root { --asphalt:#1F2326; --panel:#2A2F33; --ink:#F4F1EA; --muted:#A9AEB2; --lane:#F2B705; --green:#2E7D4F; --red:#E4572E; --blue:#3D7EA6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--asphalt); color:var(--ink); font:15px/1.45 Calibri, "Segoe UI", Arial, sans-serif; }
+  header { padding:18px 20px 8px; }
+  h1 { font-family:"Century Schoolbook", Georgia, serif; font-weight:700; font-size:clamp(20px,4vw,30px); margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; }
+  .dash { height:4px; margin:12px 0 0; background:repeating-linear-gradient(90deg,var(--lane) 0 26px,transparent 26px 44px); border-radius:2px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 20px; position:sticky; top:0; background:var(--asphalt); z-index:2; }
+  button { background:var(--panel); color:var(--ink); border:1px solid #444b50; border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; }
+  button.on, button:hover { border-color:var(--lane); color:var(--lane); }
+  #play { background:var(--lane); color:#1F2326; border-color:var(--lane); font-weight:700; min-width:92px; }
+  input[type=range] { flex:1; min-width:180px; accent-color:var(--lane); }
+  #clock { font-variant-numeric:tabular-nums; min-width:150px; color:var(--lane); font-weight:700; }
+  .grid { display:grid; grid-template-columns:1fr; max-width:1250px; gap:14px; padding:0 20px 14px; }
+  .card { background:var(--panel); border-radius:14px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+  .card h2 { margin:0; padding:12px 14px 2px; font-size:16px; }
+  .card .meta { padding:0 14px 8px; color:var(--muted); font-size:13px; }
+  .card .meta b { color:var(--ink); }
+  canvas { display:block; width:100%; height:auto; background:#171a1c; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; padding:4px 20px 16px; color:var(--muted); font-size:13px; }
+  .legend span::before { content:""; display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--c); }
+  footer { padding:6px 20px 28px; color:var(--muted); font-size:13px; }
+  footer a { color:var(--lane); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sunrise–Sunset Corridor, USM Kabacan</h1>
+  <div class="sub">SUMO microsimulation playback · <span id="case"></span> · existing conditions vs. combined measures</div>
+  <div class="dash"></div>
+</header>
+
+<div class="controls">
+  <button id="play">▶ Play</button>
+  <button class="spd" data-s="1">1×</button>
+  <button class="spd on" data-s="4">4×</button>
+  <button class="spd" data-s="10">10×</button>
+  <input id="seek" type="range" min="0" value="0" step="1">
+  <span id="clock">--:--</span>
+</div>
+
+<div class="grid">
+  <div class="card"><h2 id="n0"></h2><div class="meta" id="m0"></div><canvas id="c0"></canvas></div>
+  <div class="card"><h2 id="n1"></h2><div class="meta" id="m1"></div><canvas id="c1"></canvas></div>
+</div>
+
+<div class="legend" id="legend"></div>
+
+<footer>
+  Positions recorded every second from SUMO (Eclipse SUMO, sublane model) for a 10-minute window of the analysis hour,
+  using the calibrated model and the routes sampled from the turning-movement counts. Pedestrian dots are groups of five.
+  <br><a href="index.html">Open the results dashboard →</a>
+</footer>
+
+<script>
+const SIM=/*__SIM__*/null;
+const COLORS=["#F2B705","#3D7EA6","#B8860B","#F4F1EA","#2E7D4F","#E4572E","#9FD3C7",null,null,"#C77DFF"];
+const NAMES=["Motorcycle","Tricycle","Traysikad","Car","PUJ / jeepney","Truck","Bicycle",null,null,"Pedestrians (×5)"];
+const SIZE=[2.2,3.2,2.6,3.8,4.6,4.8,1.8,0,0,2.4];
+document.getElementById("case").textContent=SIM.case;
+document.getElementById("legend").innerHTML=NAMES.map((n,i)=>n?`<span style="--c:${COLORS[i]}">${n}</span>`:"").join("");
+
+// bounds from the network
+let xs=[],ys=[];
+for(const g of [SIM.net.roads,SIM.net.walks]) for(const l of g) for(const p of l.s){xs.push(p[0]);ys.push(p[1]);}
+const pad=30, minX=Math.min(...xs)-pad, maxX=Math.max(...xs)+pad, minY=Math.min(...ys)-pad, maxY=Math.max(...ys)+pad;
+const W=maxX-minX, H=maxY-minY;
+const keys=Object.keys(SIM.scenarios), N=SIM.scenarios[keys[0]].frames.length;
+
+const views=keys.map((k,i)=>{
+  const cv=document.getElementById("c"+i), sc=SIM.scenarios[k];
+  document.getElementById("n"+i).textContent=k+" · "+sc.name;
+  return {cv,ctx:cv.getContext("2d"),sc,meta:document.getElementById("m"+i),bg:null};
+});
+
+function size(){
+  for(const v of views){
+    const cssW=v.cv.clientWidth||600, dpr=Math.min(window.devicePixelRatio||1,2);
+    const cssH=Math.max(220,Math.min(cssW*H/W*1.05,520));
+    v.cv.style.height=cssH+"px"; v.cv.width=cssW*dpr; v.cv.height=cssH*dpr;
+    v.k=Math.min(v.cv.width/W,v.cv.height/H); v.ox=(v.cv.width-W*v.k)/2; v.oy=(v.cv.height-H*v.k)/2;
+    v.bg=drawNet(v);
+  }
+  draw();
+}
+const X=(v,x)=>v.ox+(x-minX)*v.k, Y=(v,y)=>v.cv.height-(v.oy+(y-minY)*v.k);
+function drawNet(v){
+  const c=document.createElement("canvas"); c.width=v.cv.width; c.height=v.cv.height; const g=c.getContext("2d");
+  // texture: faint dot grid
+  g.fillStyle="#171a1c"; g.fillRect(0,0,c.width,c.height); g.fillStyle="rgba(255,255,255,.05)";
+  for(let x=0;x<c.width;x+=18) for(let y=0;y<c.height;y+=18) g.fillRect(x,y,1.5,1.5);
+  g.lineCap="round"; g.lineJoin="round";
+  const path=l=>{g.beginPath(); l.s.forEach((p,j)=>j?g.lineTo(X(v,p[0]),Y(v,p[1])):g.moveTo(X(v,p[0]),Y(v,p[1])));};
+  for(const l of SIM.net.walks){ path(l); g.strokeStyle="#5a6166"; g.lineWidth=Math.max(1,l.w*v.k); g.stroke(); }
+  for(const l of SIM.net.roads){ path(l); g.strokeStyle="#3a4045"; g.lineWidth=Math.max(2,l.w*v.k); g.stroke(); }
+  g.setLineDash([6,8]); g.strokeStyle="rgba(242,183,5,.35)"; g.lineWidth=1;
+  for(const l of SIM.net.roads) if(l.s.length>1){ path(l); g.stroke(); }
+  g.setLineDash([]);
+  g.font=`${12*Math.min(window.devicePixelRatio||1,2)}px Calibri, Arial`; g.fillStyle="#F4F1EA";
+  for(const [n,p] of Object.entries(SIM.net.nodes||SIM.nodes)){ if(!["SI","MG","ME","AB"].includes(n)) continue; g.fillText(n,X(v,p[0])+8,Y(v,p[1])-8); }
+  return c;
+}
+
+let t=0, playing=false, speed=4, last=0;
+const seek=document.getElementById("seek"); seek.max=N-1;
+function fmt(s){ s=Math.floor(s); const h=Math.floor(s/3600)%24, m=Math.floor(s/60)%60, ss=s%60; return `t = ${String(Math.floor((s)/60)).padStart(2,"0")}:${String(ss).padStart(2,"0")}`; }
+function draw(){
+  const i=Math.min(N-1,Math.floor(t));
+  for(const v of views){
+    const g=v.ctx; g.drawImage(v.bg,0,0);
+    const f=v.sc.frames[i]||[], dpr=Math.min(window.devicePixelRatio||1,2);
+    let veh=0, ped=0;
+    for(let j=0;j<f.length;j+=3){
+      const ty=f[j+2], r=Math.max(1.6,SIZE[ty]*v.k*0.9)*(dpr>1?1:1);
+      if(ty===9) ped++; else veh++;
+      g.beginPath(); g.arc(X(v,f[j]),Y(v,f[j+1]),r,0,6.283); g.fillStyle=COLORS[ty]||"#fff"; g.fill();
+    }
+    v.meta.innerHTML=`On screen: <b>${veh}</b> vehicles · <b>${ped*5}</b> pedestrians`;
+  }
+  seek.value=i;
+  document.getElementById("clock").textContent=`${fmt(SIM.t0+i)} of the hour  (${i+1}/${N} s)`;
+}
+function loop(ts){
+  if(playing){ if(last) t+=(ts-last)/1000*speed; if(t>=N-1){ t=0; } draw(); }
+  last=ts; requestAnimationFrame(loop);
+}
+document.getElementById("play").onclick=e=>{ playing=!playing; e.target.textContent=playing?"❚❚ Pause":"▶ Play"; };
+seek.oninput=()=>{ t=+seek.value; draw(); };
+document.querySelectorAll(".spd").forEach(b=>b.onclick=()=>{ speed=+b.dataset.s; document.querySelectorAll(".spd").forEach(x=>x.classList.toggle("on",x===b)); });
+window.addEventListener("resize",size);
+size(); requestAnimationFrame(loop);
+playing=true; document.getElementById("play").textContent="❚❚ Pause";
+</script>
+</body>
+</html>

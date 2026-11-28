@@ -13,6 +13,13 @@ Field data, a SUMO microsimulation and a web dashboard for the Traffic Impact As
 
 Turning-movement counts were made by Sections A and B on 11 and 12 November 2026 (6:30–7:30 AM and 4:30–5:30 PM). The model reproduces the counted turning movements and compares the measures recommended in the report.
 
+## Watch the simulation
+
+- Animated playback (S0 existing vs S4 combined, Wed PM peak): `sim.html`
+- Results dashboard: `index.html`
+
+Open either file in a browser after downloading, or view them online through GitHub Pages once it is enabled (Settings → Pages → Deploy from branch `main`, folder `/root`). Rebuild the playback with `python tools/make_animation.py`.
+
 ## Contents
 
 | File | Purpose |
